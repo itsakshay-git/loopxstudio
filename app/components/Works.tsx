@@ -88,12 +88,26 @@ export default function Works(){
     )
   }, [])
 
-    const splitWord = (text: string) =>
-    text.split("").map((letter, i) => (
+const splitWord = (text: string) =>
+  text.split("").map((letter, i) => {
+    if (letter === " ") {
+      return (
+        <span key={i}>
+          {/* desktop space */}
+          <span className="hidden sm:inline">&nbsp;</span>
+
+          {/* mobile new line */}
+          <span className="block sm:hidden"></span>
+        </span>
+      );
+    }
+
+    return (
       <span key={i} className="letter inline-block">
-        {letter === " " ? "\u00A0" : letter}
+        {letter}
       </span>
-    ))
+    );
+  });
 
 
   return (

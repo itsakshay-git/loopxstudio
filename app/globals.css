@@ -114,6 +114,16 @@ body {
   padding: 0 20px;
 }
 
+.mobile-break {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .mobile-break {
+    display: block;
+  }
+}
+
 @media (max-width: 1000px) {
   .sticky-card {
     flex-direction: column;
