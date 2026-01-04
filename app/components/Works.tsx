@@ -14,8 +14,8 @@ export default function Works(){
   const stickyCardData = [
     {index: "01", title: 'Project Alpha', image: project1, descriptioon: 'A comprehensive brand identity for a tech startup.'},
     {index: "02", title: 'Project Alpha', image: project2, descriptioon: 'A comprehensive brand identity for a tech startup.'},
-    // {index: "03", title: 'Project Alpha', image: project1, descriptioon: 'A comprehensive brand identity for a tech startup.'},
-    // {index: "04", title: 'Project Alpha', image: project2, descriptioon: 'A comprehensive brand identity for a tech startup.'} 
+    {index: "03", title: 'Project Alpha', image: project1, descriptioon: 'A comprehensive brand identity for a tech startup.'},
+    {index: "04", title: 'Project Alpha', image: project2, descriptioon: 'A comprehensive brand identity for a tech startup.'} 
   ];
 
   const container = useRef(null);
