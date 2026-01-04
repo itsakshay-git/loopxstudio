@@ -1,0 +1,93 @@
+"use client"
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger)
+
+export default function Services(){
+  const services = [
+    {title: 'Brand Identity', desc: 'Logo, systems, guidelines'},
+    {title: 'Visual Direction', desc: 'Hero images, campaign art'},
+    {title: 'Strategy', desc: 'Brand messaging & positioning'}
+  ]
+
+    const titleRef = useRef<HTMLHeadingElement | null>(null)
+
+  useEffect(() => {
+    if (!titleRef.current) return
+
+    const letters = titleRef.current.querySelectorAll(".letter")
+
+    gsap.fromTo(
+      letters,
+      { 
+        y: 120,
+        opacity: 0,
+        rotateX: 90,
+        color: "black"
+      },
+      {
+        y: 0,
+        opacity: 1,
+        rotateX: 0,
+        color: "black",
+        duration: 0.5,
+        ease: "power3.out",
+        stagger: 0.06,
+        scrollTrigger: {
+          trigger: titleRef.current,
+          start: "top 80%",
+          end: "top 20%",
+          scrub: true,
+        }
+      }
+    )
+  }, [])
+
+  const splitWord = (text: string) =>
+    text.split("").map((letter, i) => (
+      <span key={i} className="letter inline-block">
+        {letter === " " ? "\u00A0" : letter}
+      </span>
+    ))
+  return (
+    <section id="services" className="py-16 bg-slate-50 relative font-anton">
+        <div className="overflow-hidden pb-20">
+          <h2
+            ref={titleRef}
+            className="text-center font-anton text-white py-10 px-5 text-[5rem] sm:text-8xl md:text-[8rem] lg:text-[10rem] tracking-tight"
+          >
+            {splitWord("SERVICES")}
+          </h2>
+        </div>
+        <div className="flex justify-center items-center gap-10 text-center flex-wrap w-[70%] mx-auto">
+          <div className="py-6 border-b sm:border-b-0 sm:border-r flex justify-center items-center gap-5 p-5">
+            <span className="text-5xl font-black block">01</span>
+            <p className="uppercase mt-2 tracking-wide font-bold text-xl">Logo Design</p>
+          </div>
+
+          <div className="py-6 border-b sm:border-b-0 sm:border-r flex justify-center items-center gap-5 p-5">
+            <span className="text-5xl font-black block">02</span>
+            <p className="uppercase mt-2 tracking-wide font-bold text-xl">Brand Identity</p>
+          </div>
+
+          <div className="py-6 border-b sm:border-b-0 sm:border-r flex justify-center items-center gap-5 p-5">
+            <span className="text-5xl font-black block">03</span>
+            <p className="uppercase mt-2 tracking-wide font-bold text-xl">Packaging Design</p>
+          </div>
+
+          <div className="py-6 border-b sm:border-b-0 sm:border-r flex justify-center items-center gap-5 p-5">
+            <span className="text-5xl font-black block">04</span>
+            <p className="uppercase mt-2 tracking-wide font-bold text-xl">Social Media Creatives</p>
+          </div>
+
+          <div className="py-6 flex justify-center items-center gap-5 p-5">
+            <span className="text-5xl font-black block">05</span>
+            <p className="uppercase mt-2 tracking-wide font-bold text-xl">Posters</p>
+          </div>
+
+        </div>
+    </section>
+  )
+}
