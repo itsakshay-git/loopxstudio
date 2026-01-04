@@ -5,6 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import{useGSAP} from "@gsap/react";
 import project1 from '../../public/assets/bean_theory.png';
 import project2 from '../../public/assets/bloomery.png';
+import { link } from 'fs';
 gsap.registerPlugin(ScrollTrigger);
 
 export default function Works(){
@@ -12,10 +13,10 @@ export default function Works(){
   const titleRef = useRef<HTMLHeadingElement | null>(null)
 
   const stickyCardData = [
-    {index: "01", title: 'Project Alpha', image: project1, descriptioon: 'A comprehensive brand identity for a tech startup.'},
-    {index: "02", title: 'Project Alpha', image: project2, descriptioon: 'A comprehensive brand identity for a tech startup.'},
-    {index: "03", title: 'Project Alpha', image: project1, descriptioon: 'A comprehensive brand identity for a tech startup.'},
-    {index: "04", title: 'Project Alpha', image: project2, descriptioon: 'A comprehensive brand identity for a tech startup.'} 
+    {index: "01", title: 'BEAN THEORY', image: project1, descriptioon: 'A comprehensive brand identity for a tech startup.', link: 'https://www.behance.net/gallery/227998827/Brand-Identity-Bean-Theory' },
+    {index: "02", title: 'BLOOMERY', image: project2, descriptioon: 'A comprehensive brand identity for a tech startup.', link: 'https://www.behance.net/gallery/229719595/Brand-Identity-I-Bloomery-I-Skincare-Brand' },
+    {index: "03", title: 'BEAN THEORY', image: project1, descriptioon: 'A comprehensive brand identity for a tech startup.', link: 'https://www.behance.net/gallery/227998827/Brand-Identity-Bean-Theory' },
+    {index: "04", title: 'BLOOMERY', image: project2, descriptioon: 'A comprehensive brand identity for a tech startup.', link: 'https://www.behance.net/gallery/229719595/Brand-Identity-I-Bloomery-I-Skincare-Brand' } 
   ];
 
   const container = useRef(null);
@@ -111,7 +112,7 @@ const splitWord = (text: string) =>
 
 
   return (
-    <section id="works" className="sticky-cards pt-20" ref={container}>
+    <section id="works" className="sticky-cards pt-10 md:pt-20" ref={container}>
         <div className="overflow-hidden">
           <h2
             ref={titleRef}
@@ -130,13 +131,41 @@ const splitWord = (text: string) =>
                 <h1 className="sticky-card-header">
                   {card.title}
                 </h1>
-                <div className="sticky-card-img">
-                  <img src={card.image.src} alt={card.title} />
+                <div className="sticky-card-img hover:cursor-pointer">
+                  <a
+                      href={card.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                  >
+                    <img src={card.image.src} alt={card.title} />
+                  </a>
                 </div>
 
                 <div className="sticky-card-copy">
                   <div className="sticky-card-copy-title">
-                    <p>(About the state)</p>
+                    <a
+                      href={card.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <button
+                        className="
+                          bg-black 
+                          text-white 
+                          px-4 
+                          py-2 
+                          rounded 
+                          cursor-pointer
+                          transition-all 
+                          duration-300
+                          hover:bg-[#6fed53]
+                          hover:scale-105
+                          hover:shadow-xl
+                        "
+                      >
+                        See Project
+                      </button>
+                    </a>
                   </div>
                   <div className="sticky-card-copy-description">
                     <p>{card.descriptioon}</p>

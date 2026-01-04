@@ -118,7 +118,7 @@ export default function Hero() {
             className="
             object-cover 
             absolute 
-            -bottom-1 
+            -bottom-2 
             -left-4                 /* default: move left on very small screens */
             sm:left-11             /* small screens: move more left */
             md:left-0              /* medium and above: centered */

@@ -6,7 +6,7 @@ import Image from 'next/image'
 export default function Header(){
   const [open,setOpen]=useState(false)
   return (
-    <header className="py-6">
+    <header className="py-4 md:py-6">
       <div className="w-full flex items-center justify-between pl-8 pr-8">
         <Link href="/" className="flex items-center gap-3">
           <Image src="/assets/Loopxstudio_Logo.png"  alt="LoopxStudio" className="w-10 h-10" width={600} height={800} />

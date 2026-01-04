@@ -50,8 +50,12 @@ export default function About() {
 
 const splitText = (text: string) =>
   text.split("").map((ch, i) => (
-    <span key={i} className="char inline-block">
-      {ch === " " ? "\u00A0" : ch}
+    <span key={i} className="char inline sm:inline-block">
+      {ch === " " ? (
+        <span className="inline-block w-2 sm:w-3"></span>
+      ) : (
+        ch
+      )}
     </span>
   ))
 
@@ -88,7 +92,7 @@ const splitText = (text: string) =>
         <div className="bg-gray-900 overflow-hidden">
           <h2
             ref={titleRef}
-            className="text-center font-anton text-white py-10 px-5 text-[5rem] sm:text-8xl md:text-[8rem] lg:text-[10rem] tracking-tight"
+            className="text-center font-anton text-white py-5 md:py-10 px-5 text-[5rem] sm:text-8xl md:text-[8rem] lg:text-[10rem] tracking-tight"
           >
             {splitWord("ABOUT ME")}
           </h2>
@@ -98,7 +102,7 @@ const splitText = (text: string) =>
           <p className="text-center pt-10 text-2xl">Hello</p>
           <p className="text-center text-2xl">i’m</p>
           <h4 className="font-semibold text-center text-4xl">Prajot Ramteke</h4>
-          <p className="about-me text-center text-2xl md:text-3xl w-[80%] mt-10">
+          <p className="about-me text-center text-xl sm:text-2xl md:text-3xl w-[95%] sm:w-[80%] mt-10">
             {splitText("I am a graphic designer with ")}
             <span className="font-bold">
               {splitText("5+ years")}
