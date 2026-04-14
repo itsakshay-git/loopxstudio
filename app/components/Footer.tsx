@@ -1,9 +1,59 @@
+"use client"
+
+import Link from "next/link"
+import Image from "next/image"
+import { useEffect } from "react"
+import gsap from "gsap"
 
 export default function Footer() {
 
+    useEffect(() => {
+    const items = document.querySelectorAll(".nav-item")
+
+    items.forEach((item) => {
+      const left = item.querySelector(".bracket-left")
+      const right = item.querySelector(".bracket-right")
+
+      const enter = () => {
+        gsap.to(left, {
+          x: -8,
+          scale: 1.08,
+          duration: 0.35,
+          ease: "expo.out",
+        })
+
+        gsap.to(right, {
+          x: 8,
+          scale: 1.08,
+          duration: 0.35,
+          ease: "expo.out",
+          delay: 0.03,
+        })
+      }
+
+      const leave = () => {
+        gsap.to([left, right], {
+          x: 0,
+          scale: 1,
+          duration: 0.3,
+          ease: "power2.out",
+        })
+      }
+
+      item.addEventListener("mouseenter", enter)
+      item.addEventListener("mouseleave", leave)
+    })
+
+    return () => {
+      items.forEach((item) => {
+        item.replaceWith(item.cloneNode(true))
+      })
+    }
+  }, [])
+
 
   return (
-      <footer className="bg-[#f5f5f5] pt-16 pb-10 text-[#1a1f2b]">
+      <footer className="pb-[90px] text-[#1a1f2b]">
 
         <div className="container text-center">
 
@@ -11,33 +61,94 @@ export default function Footer() {
           <div className="w-full h-[1px] bg-gray-300 mb-10"></div>
 
           {/* logo symbol */}
-          <div className="text-4xl mb-6">∞</div>
+          <div className="flex justify-center mb-6">
+            <Link href="/" className="flex items-center gap-3 group">
+              <Image
+                src="/assets/Loopxstudio_Logo.png"
+                alt="LoopxStudio"
+                width={100}
+                height={100}
+                className="w-[180px] h-[160px] group-hover:scale-110 transition"
+              />
+            </Link>
+          </div>
 
           {/* contact row */}
-          <div className="flex flex-col md:flex-row justify-between items-center text-sm mb-10 gap-4">
+          <div className="flex flex-col md:flex-row justify-between items-center text-sm sm:text-xl mb-20 gap-4 font-anton">
             <p>loopxstudioofcl@gmail.com</p>
             <p>+91 7558510923</p>
           </div>
 
           {/* nav */}
-          <div className="flex flex-wrap justify-center gap-6 text-sm tracking-wide mb-10">
-            <a href="#about" className="hover:text-lime-600">[ ABOUT ]</a>
-            <a href="#works" className="hover:text-lime-600">[ WORKS ]</a>
-            <a href="#services" className="hover:text-lime-600">[ SERVICE ]</a>
-            <a href="#connect" className="hover:text-lime-600">[ LETS CONNECT ]</a>
+          <div className="flex justify-between gap-28 text-sm sm:text-2xl tracking-wide mb-10 font-anton">
+
+            {[
+              { label: "ABOUT", link: "#about" },
+              { label: "WORKS", link: "#works" },
+              { label: "SERVICE", link: "#services" },
+              { label: "LETS CONNECT", link: "#connect" }
+            ].map((item, i) => (
+              <a
+                key={i}
+                href={item.link}
+                className="nav-item flex items-center gap-1 hover:text-lime-600"
+              >
+                <span className="bracket-left inline-block origin-right will-change-transform">[</span>
+                <span className="transition-all group-hover:tracking-wider">{item.label}</span>
+                <span className="bracket-right inline-block origin-left will-change-transform">]</span>
+              </a>
+            ))}
+
           </div>
 
           {/* BIG BRAND */}
-          <h1 className="font-anton text-[3rem] sm:text-6xl md:text-[7rem] leading-none mb-6">
+          <h1 className="font-anton text-[3rem] sm:text-6xl md:text-[9rem] leading-none mb-6">
             LOOPXSTUDIO
           </h1>
 
           {/* socials */}
-          <div className="flex justify-center gap-6 text-xl">
-            <span className="cursor-pointer hover:scale-125 transition">📷</span>
-            <span className="cursor-pointer hover:scale-125 transition">in</span>
-            <span className="cursor-pointer hover:scale-125 transition">f</span>
-            <span className="cursor-pointer hover:scale-125 transition">Be</span>
+          <div className="flex justify-center gap-8 mt-6">
+
+            <Link href="https://instagram.com" target="_blank">
+              <Image
+                src="/assets/Instagram.png"
+                alt="Instagram"
+                width={30}
+                height={30}
+                className="hover:scale-125 transition duration-300"
+              />
+            </Link>
+
+            <Link href="https://linkedin.com" target="_blank">
+              <Image
+                src="/assets/LinkedIn.png"
+                alt="LinkedIn"
+                width={30}
+                height={30}
+                className="hover:scale-125 transition duration-300"
+              />
+            </Link>
+
+            <Link href="https://facebook.com" target="_blank">
+              <Image
+                src="/assets/Facebook.png"
+                alt="Facebook"
+                width={30}
+                height={30}
+                className="hover:scale-125 transition duration-300"
+              />
+            </Link>
+
+            <Link href="https://behance.net" target="_blank">
+              <Image
+                src="/assets/Behance.png"
+                alt="Behance"
+                width={30}
+                height={30}
+                className="hover:scale-125 transition duration-300"
+              />
+            </Link>
+
           </div>
 
         </div>
