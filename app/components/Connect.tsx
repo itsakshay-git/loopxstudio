@@ -46,14 +46,14 @@ export default function Connect() {
     ))
 
   return (
-    <section id="connect" className="bg-[#f5f5f5] py-20 md:py-32">
+    <section id="connect" className="py-10 md:py-28">
       <div className="container max-w-[900px]">
 
         {/* top line */}
-        <div className="w-full h-[1px] bg-gray-300 mb-12"></div>
+        <div className="w-full bg-gray-300 mb-12"></div>
 
         {/* small heading */}
-        <p className="text-center text-xs tracking-[3px] mb-6">
+        <p className="text-center text-xs sm:text-2xl font-anton tracking-[3px] mb-6">
           LET’S START THE CONVERSATION
         </p>
 
@@ -65,7 +65,7 @@ export default function Connect() {
         >
           {splitWord("GREAT DESIGN")}
           <br />
-          <span className="text-[1rem] sm:text-xl tracking-[8px] block my-4">
+          <span className="text-[1rem] sm:text-3xl tracking-[8px] block my-4">
             STARTS WITH
           </span>
           {splitWord("GREAT COLLABORATION")}
@@ -95,7 +95,7 @@ export default function Connect() {
           <button
             className="
               mt-10 
-              text-sm 
+              text-xl font-anton
               tracking-wide 
               flex items-center justify-center gap-2
               hover:gap-4
@@ -103,7 +103,7 @@ export default function Connect() {
             "
           >
             LETS DISCUSS THE PROJECT
-            <span className="text-lg">➜</span>
+            <span className="text-lg bg-black text-white p-2 rounded-full h-10 w-10 text-center">➜</span>
           </button>
         </div>
       </div>
