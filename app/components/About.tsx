@@ -197,7 +197,7 @@ useEffect(() => {
 
 
   return (
-    <section id="about relative">
+    <section id="about" className="relative">
       <div>
         <div className="bg-gray-900 overflow-hidden">
           <h2
@@ -208,7 +208,7 @@ useEffect(() => {
           </h2>
         </div>
 
-        <div className="p-6 rounded flex justify-center items-center flex-col relative">
+        <div className="pb-12 sm:p-6 rounded flex justify-center items-center flex-col relative">
           <p className="text-center pt-10 text-2xl">Hello</p>
           <p className="text-center text-2xl">i’m</p>
           <h4 className="font-semibold text-center text-4xl">Prajot Ramteke</h4>

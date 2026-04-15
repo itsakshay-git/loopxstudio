@@ -13,10 +13,38 @@ export default function Works(){
   const titleRef = useRef<HTMLHeadingElement | null>(null)
 
   const stickyCardData = [
-    {index: "01", title: 'BEAN THEORY', image: project1, descriptioon: 'A comprehensive brand identity for a tech startup.', link: 'https://www.behance.net/gallery/227998827/Brand-Identity-Bean-Theory' },
-    {index: "02", title: 'BLOOMERY', image: project2, descriptioon: 'A comprehensive brand identity for a tech startup.', link: 'https://www.behance.net/gallery/229719595/Brand-Identity-I-Bloomery-I-Skincare-Brand' },
-    {index: "03", title: 'BEAN THEORY', image: project1, descriptioon: 'A comprehensive brand identity for a tech startup.', link: 'https://www.behance.net/gallery/227998827/Brand-Identity-Bean-Theory' },
-    {index: "04", title: 'BLOOMERY', image: project2, descriptioon: 'A comprehensive brand identity for a tech startup.', link: 'https://www.behance.net/gallery/229719595/Brand-Identity-I-Bloomery-I-Skincare-Brand' } 
+    {
+      index: "01",
+      title: "BEAN THEORY",
+      image: project1,
+      descriptioon:
+        "A modern coffee brand identity built around clarity and warmth. The visual system blends minimal typography with earthy tones to create a refined yet approachable brand experience across packaging and digital platforms.",
+      link: "https://www.behance.net/gallery/227998827/Brand-Identity-Bean-Theory",
+    },
+    {
+      index: "02",
+      title: "BLOOMERY",
+      image: project2,
+      descriptioon:
+        "A skincare brand crafted with elegance and softness at its core. The identity focuses on clean layouts, muted color palettes, and subtle typography to communicate trust, purity, and a premium self-care experience.",
+      link: "https://www.behance.net/gallery/229719595/Brand-Identity-I-Bloomery-I-Skincare-Brand",
+    },
+    {
+      index: "03",
+      title: "BEAN THEORY",
+      image: project1,
+      descriptioon:
+        "An exploration of brand storytelling through packaging and visual identity. Designed to stand out in a crowded market while maintaining simplicity, consistency, and a strong emotional connection with the audience.",
+      link: "https://www.behance.net/gallery/227998827/Brand-Identity-Bean-Theory",
+    },
+    {
+      index: "04",
+      title: "BLOOMERY",
+      image: project2,
+      descriptioon:
+        "A cohesive branding system designed to elevate product perception. Focused on balance, whitespace, and refined aesthetics to deliver a luxurious and memorable brand presence across touchpoints.",
+      link: "https://www.behance.net/gallery/229719595/Brand-Identity-I-Bloomery-I-Skincare-Brand",
+    },
   ];
 
   const container = useRef(null);
