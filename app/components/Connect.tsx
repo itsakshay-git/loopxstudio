@@ -38,15 +38,19 @@ export default function Connect() {
     )
   }, [])
 
-  const splitWord = (text: string) =>
-    text.split("").map((letter, i) => (
-      <span key={i} className="letter inline-block">
-        {letter === " " ? "\u00A0" : letter}
-      </span>
-    ))
+const splitWord = (text: string) =>
+  text.split(" ").map((word, i) => (
+    <span key={i} className="inline-block whitespace-nowrap mr-3">
+      {word.split("").map((letter, j) => (
+        <span key={j} className="letter inline-block">
+          {letter}
+        </span>
+      ))}
+    </span>
+  ))
 
   return (
-    <section id="connect" className="py-10 md:py-28">
+    <section id="connect" className="py-12 sm:py-16 md:py-28">
       <div className="container max-w-[900px]">
 
         {/* top line */}
@@ -61,7 +65,7 @@ export default function Connect() {
         <h2
           ref={titleRef}
           className="text-center font-anton text-[#1a1f2b] leading-none
-          text-[5rem] sm:text-8xl md:text-[8rem] lg:text-[8.5rem]"
+          text-[2.5rem] sm:text-[4rem] md:text-[6rem] lg:text-[8rem]"
         >
           {splitWord("GREAT DESIGN")}
           <br />
@@ -80,8 +84,8 @@ export default function Connect() {
             "YOUR EMAIL*",
             "HOW CAN I HELP YOU"
           ].map((label, i) => (
-            <div key={i} className="flex flex-col gap-2 w-[60%]">
-              <label className="text-xl font-anton tracking-[3px] text-black">
+            <div key={i} className="flex flex-col gap-2 w-[90%] sm:w-[80%] md:w-[60%]">
+              <label className="text-sm sm:text-lg md:text-xl font-anton tracking-[2px] text-black">
                 {label}
               </label>
               <input

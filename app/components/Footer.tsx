@@ -93,7 +93,7 @@ useEffect(() => {
 
 
   return (
-      <footer className="pb-[90px] text-[#1a1f2b]">
+      <footer className="pb-[70px] sm:pb-[90px] px-4">
 
         <div className="container text-center">
 
@@ -106,22 +106,40 @@ useEffect(() => {
               <Image
                 src="/assets/Loopxstudio_Logo.png"
                 alt="LoopxStudio"
-                priority 
+                priority
                 width={100}
                 height={100}
-                className="w-[180px] h-[160px] group-hover:scale-110 transition"
+                className="
+                  w-[120px] h-[110px]
+                  sm:w-[150px] sm:h-[140px]
+                  md:w-[180px] md:h-[160px]
+                  group-hover:scale-110
+                  transition
+                "
               />
             </Link>
           </div>
 
           {/* contact row */}
-          <div className="flex flex-col md:flex-row justify-between items-center text-sm sm:text-xl mb-20 gap-4 font-anton">
+          <div className="
+                flex flex-col items-center
+                md:flex-row md:justify-between
+                text-sm sm:text-lg md:text-xl
+                mb-16 gap-2 md:gap-4
+                font-anton
+              ">
             <p>loopxstudioofcl@gmail.com</p>
             <p>+91 7558510923</p>
           </div>
 
           {/* nav */}
-          <div className="flex justify-between gap-28 text-sm sm:text-2xl tracking-wide mb-10 font-anton">
+          <div className="
+                flex flex-wrap justify-center sm:justify-between items-center
+                gap-6 sm:gap-10 md:gap-20
+                text-sm sm:text-xl md:text-2xl
+                mb-12
+                font-anton
+              ">
 
             {[
               { label: "ABOUT", link: "#about" },
@@ -132,7 +150,7 @@ useEffect(() => {
               <a
                 key={i}
                 href={item.link}
-                className="nav-item flex items-center gap-1 hover:text-lime-600"
+                className="nav-item flex items-center gap-1 hover:text-lime-600 whitespace-nowrap"
               >
                 <span className="bracket-left inline-block origin-right will-change-transform">[</span>
                 <span className="transition-all group-hover:tracking-wider">{item.label}</span>
@@ -143,10 +161,18 @@ useEffect(() => {
           </div>
 
           {/* BIG BRAND */}
-          <h1
-            ref={brandRef}
-            className="footer-brand font-anton text-[3rem] sm:text-6xl md:text-[9rem] leading-none mb-6 cursor-pointer"
-          >
+            <h1
+              ref={brandRef}
+              className="
+                footer-brand font-anton
+                text-[2.5rem]
+                sm:text-5xl
+                md:text-[9rem]
+                leading-none
+                mb-6
+                cursor-pointer
+              "
+            >
             {"LOOPXSTUDIO".split("").map((char, i) => (
               <span key={i} className="brand-letter inline-block">
                 {char}
@@ -155,7 +181,7 @@ useEffect(() => {
           </h1>
 
           {/* socials */}
-          <div className="flex justify-center gap-8 mt-6">
+          <div className="flex justify-center gap-6 sm:gap-8 mt-6">
 
             <Link href="https://instagram.com" target="_blank">
               <Image

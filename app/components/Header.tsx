@@ -141,38 +141,32 @@ export default function Header(){
 
         <nav className="hidden md:flex gap-8 items-center text-sm">
 
-          {[
-            { label: "About me", link: "#about" },
-            { label: "Works", link: "#works" },
-            { label: "Services", link: "#services" }
-          ].map((item, i) => (
-            <a
-              key={i}
-              href={item.link}
-              className="
-                relative font-bold
-                transition-all duration-300
-                hover:text-lime-600
-                hover:-translate-y-[2px]
-
-                after:content-['']
-                after:absolute
-                after:left-0
-                after:bottom-[-4px]
-                after:h-[2px]
-                after:w-full
-                after:bg-lime-500
-                after:scale-x-0
-                after:origin-left
-                after:transition-transform
-                after:duration-300
-
-                hover:after:scale-x-100
-              "
-            >
-              {item.label}
-            </a>
-          ))}
+            {[
+              { label: "About me", link: "#about" },
+              { label: "Works", link: "#works" },
+              { label: "Services", link: "#services" }
+            ].map((item, i) => (
+              <a
+                key={i}
+                href={item.link}
+                className="
+                  group relative font-bold inline-block
+                  transition-colors duration-300 ease-out
+                  hover:text-lime-600
+                "
+              >
+                <span
+                  className="
+                    inline-block
+                    transition-transform duration-300 ease-out
+                    will-change-transform
+                    group-hover:-translate-y-[2px]
+                  "
+                >
+                  {item.label}
+                </span>
+              </a>
+            ))}
 
           {/* CTA */}
             <a
@@ -181,7 +175,7 @@ export default function Header(){
             >
               <span className="cta-bg absolute inset-0 bg-[#6fed53] scale-0"></span>
 
-            <span className="relative z-10 cta-text flex">
+            <span className="relative z-10 cta-text flex font-bold">
               {"Let's Connect".split("").map((char, i) => (
                 <span key={i} className="cta-letter inline-block">
                   {char === " " ? "\u00A0" : char}
@@ -212,24 +206,12 @@ export default function Header(){
             <a
               href="#about"
               className="
-                nav-link relative font-bold
-                transition-all duration-300
+                font-bold
+                transition-all duration-300 ease-out
+
                 hover:text-lime-600
                 hover:-translate-y-[2px]
-                
-                after:content-['']
-                after:absolute
-                after:left-0
-                after:bottom-[-4px]
-                after:h-[2px]
-                after:w-full
-                after:bg-lime-500
-                after:scale-x-0
-                after:origin-left
-                after:transition-transform
-                after:duration-300
-
-                hover:after:scale-x-100
+                hover:tracking-wide
               "
             >
               About me
@@ -237,24 +219,12 @@ export default function Header(){
             <a
               href="#works"
               className="
-                nav-link relative font-bold
-                transition-all duration-300
+                font-bold
+                transition-all duration-300 ease-out
+
                 hover:text-lime-600
                 hover:-translate-y-[2px]
-
-                after:content-['']
-                after:absolute
-                after:left-0
-                after:bottom-[-4px]
-                after:h-[2px]
-                after:w-full
-                after:bg-lime-500
-                after:scale-x-0
-                after:origin-left
-                after:transition-transform
-                after:duration-300
-
-                hover:after:scale-x-100
+                hover:tracking-wide
               "
             >
               Works
@@ -262,24 +232,12 @@ export default function Header(){
             <a
               href="#services"
               className="
-                nav-link relative font-bold
-                transition-all duration-300
+                font-bold
+                transition-all duration-300 ease-out
+
                 hover:text-lime-600
                 hover:-translate-y-[2px]
-
-                after:content-['']
-                after:absolute
-                after:left-0
-                after:bottom-[-4px]
-                after:h-[2px]
-                after:w-full
-                after:bg-lime-500
-                after:scale-x-0
-                after:origin-left
-                after:transition-transform
-                after:duration-300
-
-                hover:after:scale-x-100
+                hover:tracking-wide
               "
             >
               Services
@@ -290,7 +248,7 @@ export default function Header(){
                 px-4 py-2 
                 bg-slate-900 text-white 
                 rounded
-
+                font-bold
                 transition-all duration-300 ease-out
 
                 hover:bg-[#6fed53]
