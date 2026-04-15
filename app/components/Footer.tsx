@@ -2,10 +2,12 @@
 
 import Link from "next/link"
 import Image from "next/image"
-import { useEffect } from "react"
+import { useEffect, useRef } from "react"
 import gsap from "gsap"
 
 export default function Footer() {
+
+  const brandRef = useRef<HTMLHeadingElement | null>(null)
 
     useEffect(() => {
     const items = document.querySelectorAll(".nav-item")
@@ -52,10 +54,12 @@ export default function Footer() {
   }, [])
 
   // BRAND HOVER ANIMATION
-const brand = document.querySelector(".footer-brand")
-const letters = document.querySelectorAll(".brand-letter")
+useEffect(() => {
+  const brand = brandRef.current
+  if (!brand) return
 
-if (brand && letters.length) {
+  const letters = brand.querySelectorAll(".brand-letter")
+
   const enter = () => {
     gsap.to(letters, {
       y: -12,
@@ -80,7 +84,12 @@ if (brand && letters.length) {
 
   brand.addEventListener("mouseenter", enter)
   brand.addEventListener("mouseleave", leave)
-}
+
+  return () => {
+    brand.removeEventListener("mouseenter", enter)
+    brand.removeEventListener("mouseleave", leave)
+  }
+}, [])
 
 
   return (
@@ -134,13 +143,16 @@ if (brand && letters.length) {
           </div>
 
           {/* BIG BRAND */}
-            <h1 className="footer-brand font-anton text-[3rem] sm:text-6xl md:text-[9rem] leading-none mb-6 cursor-pointer">
-              {"LOOPXSTUDIO".split("").map((char, i) => (
-                <span key={i} className="brand-letter inline-block">
-                  {char}
-                </span>
-              ))}
-            </h1>
+          <h1
+            ref={brandRef}
+            className="footer-brand font-anton text-[3rem] sm:text-6xl md:text-[9rem] leading-none mb-6 cursor-pointer"
+          >
+            {"LOOPXSTUDIO".split("").map((char, i) => (
+              <span key={i} className="brand-letter inline-block">
+                {char}
+              </span>
+            ))}
+          </h1>
 
           {/* socials */}
           <div className="flex justify-center gap-8 mt-6">
