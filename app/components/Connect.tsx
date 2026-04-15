@@ -65,7 +65,7 @@ const splitWord = (text: string) =>
         <h2
           ref={titleRef}
           className="text-center font-anton text-[#1a1f2b] leading-none
-          text-[2.5rem] sm:text-[4rem] md:text-[6rem] lg:text-[8rem]"
+          text-[2.8rem] sm:text-[4rem] md:text-[6rem] lg:text-[8rem]"
         >
           {splitWord("GREAT DESIGN")}
           <br />

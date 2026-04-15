@@ -93,7 +93,7 @@ useEffect(() => {
 
 
   return (
-      <footer className="pb-[70px] sm:pb-[90px] px-4">
+      <footer className="pb-[70px] sm:pb-[90px] sm:px-4">
 
         <div className="container text-center">
 
@@ -165,7 +165,7 @@ useEffect(() => {
               ref={brandRef}
               className="
                 footer-brand font-anton
-                text-[2.5rem]
+                text-[3rem]
                 sm:text-5xl
                 md:text-[9rem]
                 leading-none

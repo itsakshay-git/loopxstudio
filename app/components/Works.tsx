@@ -147,7 +147,7 @@ const splitWord = (text: string) =>
             className="
               text-center font-anton text-black 
               py-10 px-5 
-              text-[5rem] sm:text-8xl md:text-[8rem] lg:text-[10rem] 
+              text-[4rem] sm:text-8xl md:text-[8rem] lg:text-[10rem] 
               tracking-tight 
               leading-[0.9] sm:leading-none
             "
