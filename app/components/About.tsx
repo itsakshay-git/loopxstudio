@@ -227,11 +227,11 @@ useEffect(() => {
             <br />
             {splitText("I create clean, strategic visuals that strengthen brand presence and communicate with clarity. ")}
             <br />
-            <span className="block mt-10">
+            <span className="block mt-5 sm:mt-10">
             {splitText("My focus is simple: impactful design that helps brands stand out.")}
             </span>
           </p>
-            <button className="cta-btn mt-20 relative inline-flex items-center justify-center px-5 py-2.5 rounded bg-slate-900 text-white overflow-hidden">
+            <button className="cta-btn mt-10 sm:mt-20 relative inline-flex items-center justify-center px-5 py-2.5 rounded bg-slate-900 text-white overflow-hidden">
               
               {/* animated bg */}
               <span className="cta-bg absolute inset-0 bg-[#6fed53] scale-0"></span>

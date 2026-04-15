@@ -98,7 +98,7 @@ const splitWord = (text: string) =>
           <span className="hidden sm:inline">&nbsp;</span>
 
           {/* mobile new line */}
-          <span className="block sm:hidden"></span>
+          <span className="block sm:hidden leading-none h-2"></span>
         </span>
       );
     }
@@ -112,11 +112,17 @@ const splitWord = (text: string) =>
 
 
   return (
-    <section id="works" className="sticky-cards pt-10 md:pt-20" ref={container}>
+    <section id="works" className="sticky-cards sm:pt-10 md:pt-20" ref={container}>
         <div className="overflow-hidden">
           <h2
             ref={titleRef}
-            className="text-center font-anton text-black py-10 px-5 text-[5rem] sm:text-8xl md:text-[8rem] lg:text-[10rem] tracking-tight"
+            className="
+              text-center font-anton text-black 
+              py-10 px-5 
+              text-[5rem] sm:text-8xl md:text-[8rem] lg:text-[10rem] 
+              tracking-tight 
+              leading-[0.9] sm:leading-none
+            "
           >
             {splitWord("RECENT WORK")}
           </h2>
