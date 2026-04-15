@@ -51,6 +51,37 @@ export default function Footer() {
     }
   }, [])
 
+  // BRAND HOVER ANIMATION
+const brand = document.querySelector(".footer-brand")
+const letters = document.querySelectorAll(".brand-letter")
+
+if (brand && letters.length) {
+  const enter = () => {
+    gsap.to(letters, {
+      y: -12,
+      scale: 1.08,
+      color: "#6fed53",
+      stagger: 0.04,
+      duration: 0.5,
+      ease: "expo.out",
+    })
+  }
+
+  const leave = () => {
+    gsap.to(letters, {
+      y: 0,
+      scale: 1,
+      color: "#1a1f2b",
+      stagger: 0.03,
+      duration: 0.4,
+      ease: "power3.out",
+    })
+  }
+
+  brand.addEventListener("mouseenter", enter)
+  brand.addEventListener("mouseleave", leave)
+}
+
 
   return (
       <footer className="pb-[90px] text-[#1a1f2b]">
@@ -66,6 +97,7 @@ export default function Footer() {
               <Image
                 src="/assets/Loopxstudio_Logo.png"
                 alt="LoopxStudio"
+                priority 
                 width={100}
                 height={100}
                 className="w-[180px] h-[160px] group-hover:scale-110 transition"
@@ -102,9 +134,13 @@ export default function Footer() {
           </div>
 
           {/* BIG BRAND */}
-          <h1 className="font-anton text-[3rem] sm:text-6xl md:text-[9rem] leading-none mb-6">
-            LOOPXSTUDIO
-          </h1>
+            <h1 className="footer-brand font-anton text-[3rem] sm:text-6xl md:text-[9rem] leading-none mb-6 cursor-pointer">
+              {"LOOPXSTUDIO".split("").map((char, i) => (
+                <span key={i} className="brand-letter inline-block">
+                  {char}
+                </span>
+              ))}
+            </h1>
 
           {/* socials */}
           <div className="flex justify-center gap-8 mt-6">

@@ -92,19 +92,43 @@ export default function Connect() {
           ))}
 
           {/* BUTTON */}
-          <button
-            className="
-              mt-10 
-              text-xl font-anton
-              tracking-wide 
-              flex items-center justify-center gap-2
-              hover:gap-4
-              transition-all duration-300
-            "
-          >
-            LETS DISCUSS THE PROJECT
-            <span className="text-lg bg-black text-white p-2 rounded-full h-10 w-10 text-center">➜</span>
-          </button>
+            <button
+              className="
+                mt-10 
+                text-xl font-anton
+                tracking-wide 
+                flex items-center justify-center gap-3
+                group
+                transition-all duration-300
+              "
+            >
+              <span
+                className="
+                  transition-colors duration-300 ease-out
+                  group-hover:text-[#6fed53]
+                "
+              >
+                LETS DISCUSS THE PROJECT
+              </span>
+
+              <span
+                className="
+                  flex items-center justify-center
+                  h-10 w-10
+                  rounded-full
+                  bg-black text-white
+                  text-lg
+
+                  transition-all duration-300 ease-out
+
+                  group-hover:bg-[#6fed53]
+                  group-hover:text-black
+                  group-hover:translate-x-1
+                "
+              >
+                ➜
+              </span>
+            </button>
         </div>
       </div>
     </section>
