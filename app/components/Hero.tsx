@@ -135,7 +135,7 @@ export default function Hero() {
             sm:left-8                /* small screens */
             md:-left-[35px]          /* medium+ screens */
             top-1/4
-            text-[14px]
+            text-[11px]
             sm:text-[16px]
             md:text-2xl
             cursor-pointer 
@@ -150,7 +150,7 @@ export default function Hero() {
             sm:-right-6               /* small screens */
             md:-right-[35px]         /* medium+ screens */
             top-2
-            text-[14px]
+            text-[11px]
             sm:text-[16px]
             md:text-2xl 
             cursor-pointer 
