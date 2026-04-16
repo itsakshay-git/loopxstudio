@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 gsap.registerPlugin(ScrollTrigger)
+import Image from 'next/image'
 
 export default function Hero() {
   const heroRef = useRef<HTMLElement | null>(null)
@@ -38,6 +39,8 @@ export default function Hero() {
     const el = heroRef.current
     if (!el) return
 
+    gsap.defaults({ overwrite: "auto" })
+
     const tl = gsap.timeline()
     tl.from(spanRefs.current, {
       x: 60,
@@ -64,29 +67,43 @@ export default function Hero() {
       scrollTrigger: { trigger: el, start: 'top top', scrub: 0.5 },
     })
 
+    gsap.to(".hero-arrow", {
+      y: 10,
+      repeat: -1,
+      yoyo: true,
+      duration: 1.2,
+      ease: "power1.inOut",
+    })
+
+    gsap.set(".hero-span", {
+      scaleX: 1.9, 
+      scaleY: 0.60,
+      transformOrigin: "top left",
+    })
+
     // Hover animations for side spans
     const heroSpans = Array.from(
       document.querySelectorAll('.hero-span')
     ) as HTMLSpanElement[]
     heroSpans.forEach((span) => {
       const enter = () =>
-        gsap.to(span, {
-          scale: 1.2,
-          rotation: 5,
-          color: '#6fed53',
-          duration: 0.4,
-          fontVariationSettings: '"wght" 800',
-          ease: 'power2.out',
-        })
+            gsap.to(span, {
+            scaleX: 1.9, 
+            scaleY: 0.60,
+            rotation: 2,
+            color: '#6fed53',
+            duration: 0.4,
+            ease: 'power2.out',
+            })
       const leave = () =>
-        gsap.to(span, {
-          scale: 1,
-          rotation: 0,
-          color: '#000',
-          duration: 0.4,
-          fontVariationSettings: '"wght" 400',
-          ease: 'power2.out',
-        })
+              gsap.to(span, {
+              scaleX: 1.9, 
+              scaleY: 0.60,
+              rotation: 0,
+              color: '#000',
+              duration: 0.4,
+              ease: 'power2.out',
+              })
       span.addEventListener('mouseenter', enter)
       span.addEventListener('mouseleave', leave)
     })
@@ -111,6 +128,41 @@ export default function Hero() {
         </div>
 
         <div className="relative w-full md:w-1/2 flex justify-center flex-1">
+          <Image
+            src="/assets/Arrow.png"
+            alt="arrow"
+            width={120}
+            height={120}
+            className="
+              hero-arrow
+              absolute
+              left-10 sm:left-10 md:left-10
+              top-2 sm:top-40 md:top-35
+              w-[90px] sm:w-[100px] md:w-[200px]
+              h-auto
+              rotate-[-20deg]
+              pointer-events-none
+            "
+          />
+
+          <Image
+            src="/assets/Arrow 1_.png"
+            alt="arrow"
+            width={120}
+            height={120}
+            className="
+              hero-arrow
+              absolute
+              right-6 sm:right-10 md:right-16
+              top-10 sm:top-40 md:top-28
+              w-[60px] sm:w-[100px] md:w-[150px]
+              h-auto
+              rotate-[-10deg]
+              sm:rotate-[-8deg]
+              pointer-events-none
+            "
+          />
+
           <img
             ref={imgRef}
             src="/assets/prajyot.png"
@@ -130,35 +182,36 @@ export default function Hero() {
             onLoad={() => setImgLoaded(true)}
           />
           <span className="
-            absolute 
-            left-4                   /* default mobile */
-            sm:left-8                /* small screens */
-            md:-left-[35px]          /* medium+ screens */
-            top-1/4
-            text-[11px]
-            sm:text-[16px]
-            md:text-2xl
-            cursor-pointer 
-            hero-span
-            w-5
-            ">
-            Visual Storyteller
+            hero-arrow
+            absolute left-4 sm:left-8 md:-left-[50px]
+            top-16 sm:top-60
+            text-[15px] sm:text-[16px] md:text-[50px]
+            cursor-pointer hero-span
+
+            font-[MyCustomFont]
+            tracking-[0.01em]
+            leading-[0.85]
+          "
+          style={{ fontVariationSettings: '"wght" 200, "wdth" 105' }}
+          >
+            <span className="block">Visual</span>
+            <span className="block">Storyteller</span>
           </span>
-          <span className="
-            absolute
-            right-15                  /* default mobile */
-            sm:-right-6               /* small screens */
-            md:-right-[35px]         /* medium+ screens */
-            top-2
-            text-[11px]
-            sm:text-[16px]
-            md:text-2xl 
-            cursor-pointer 
-            hero-span
-            w-5
-            ">
-            Brand Strategist
-          </span>
+            <span className="
+            hero-arrow
+            absolute right-8 sm:-right-6 md:right-4
+            top-8 sm:top-28
+            text-[15px] sm:text-[16px] md:text-[50px]
+            cursor-pointer hero-span
+
+            font-[MyCustomFont]
+            tracking-[0.01em]
+            leading-[0.85]"
+            style={{ fontVariationSettings: '"wght" 200, "wdth" 105' }}
+            >
+              <span className="block">Brand</span>
+              <span className="block">Strategist</span>
+            </span>
         </div>
       </div>
     </section>
