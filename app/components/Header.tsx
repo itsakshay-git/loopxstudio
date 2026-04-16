@@ -120,8 +120,8 @@ export default function Header(){
 
   return (
     <header className="py-4 md:py-6">
-      <div className="w-full flex items-center justify-between pl-8 pr-8">
-        <Link href="/" className="flex items-center gap-3 group">
+      <div className="w-full flex items-center justify-between pl-2 sm:pl-8 pr-8">
+        <Link href="/" className="flex items-center gap-2 sm:gap-3 group">
           <Image
             src="/assets/Loopxstudio_Logo.png"
             alt="LoopxStudio"
