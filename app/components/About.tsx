@@ -87,54 +87,54 @@ useEffect(() => {
   const buttons = document.querySelectorAll(".cta-btn")
 
   buttons.forEach((btn) => {
-    const bg = btn.querySelector(".cta-bg") as HTMLElement
+    // const bg = btn.querySelector(".cta-bg") as HTMLElement
     const letters = btn.querySelectorAll(".cta-letter")
 
-    const getDirection = (e: MouseEvent, el: Element) => {
-      const rect = el.getBoundingClientRect()
-      const x = e.clientX - rect.left
-      const y = e.clientY - rect.top
+    // const getDirection = (e: MouseEvent, el: Element) => {
+    //   const rect = el.getBoundingClientRect()
+    //   const x = e.clientX - rect.left
+    //   const y = e.clientY - rect.top
 
-      const top = y
-      const bottom = rect.height - y
-      const left = x
-      const right = rect.width - x
+    //   const top = y
+    //   const bottom = rect.height - y
+    //   const left = x
+    //   const right = rect.width - x
 
-      const min = Math.min(top, bottom, left, right)
+    //   const min = Math.min(top, bottom, left, right)
 
-      switch (min) {
-        case top: return "top"
-        case bottom: return "bottom"
-        case left: return "left"
-        case right: return "right"
-        default: return "top"
-      }
-    }
+    //   switch (min) {
+    //     case top: return "top"
+    //     case bottom: return "bottom"
+    //     case left: return "left"
+    //     case right: return "right"
+    //     default: return "top"
+    //   }
+    // }
 
     const enter = (evt: Event) => {
       const e = evt as MouseEvent
-      const dir = getDirection(e, btn)
+      // const dir = getDirection(e, btn)
 
-      let x = 0, y = 0
-      if (dir === "top") y = -100
-      if (dir === "bottom") y = 100
-      if (dir === "left") x = -100
-      if (dir === "right") x = 100
+      // let x = 0, y = 0
+      // if (dir === "top") y = -100
+      // if (dir === "bottom") y = 100
+      // if (dir === "left") x = -100
+      // if (dir === "right") x = 100
 
-      // bg animation
-      gsap.set(bg, { xPercent: x, yPercent: y, scale: 1 })
-      gsap.to(bg, {
-        xPercent: 0,
-        yPercent: 0,
-        duration: 0.5,
-        ease: "power3.out",
-      })
+      // // bg animation
+      // gsap.set(bg, { xPercent: x, yPercent: y, scale: 1 })
+      // gsap.to(bg, {
+      //   xPercent: 0,
+      //   yPercent: 0,
+      //   duration: 0.5,
+      //   ease: "power3.out",
+      // })
 
-      // text color
-      gsap.to(btn.querySelector(".cta-text"), {
-        color: "#000",
-        duration: 0.3,
-      })
+      // // text color
+      // gsap.to(btn.querySelector(".cta-text"), {
+      //   color: "#000",
+      //   duration: 0.3,
+      // })
 
       // letters animation
       gsap.fromTo(
@@ -151,27 +151,27 @@ useEffect(() => {
 
     const leave = (evt: Event) => {
       const e = evt as MouseEvent
-      const dir = getDirection(e, btn)
+      // const dir = getDirection(e, btn)
 
-      let x = 0, y = 0
-      if (dir === "top") y = -100
-      if (dir === "bottom") y = 100
-      if (dir === "left") x = -100
-      if (dir === "right") x = 100
+      // let x = 0, y = 0
+      // if (dir === "top") y = -100
+      // if (dir === "bottom") y = 100
+      // if (dir === "left") x = -100
+      // if (dir === "right") x = 100
 
-      // bg exit
-      gsap.to(bg, {
-        xPercent: x,
-        yPercent: y,
-        duration: 0.4,
-        ease: "power3.in",
-      })
+      // // bg exit
+      // gsap.to(bg, {
+      //   xPercent: x,
+      //   yPercent: y,
+      //   duration: 0.4,
+      //   ease: "power3.in",
+      // })
 
-      // text reset
-      gsap.to(btn.querySelector(".cta-text"), {
-        color: "#fff",
-        duration: 0.3,
-      })
+      // // text reset
+      // gsap.to(btn.querySelector(".cta-text"), {
+      //   color: "#fff",
+      //   duration: 0.3,
+      // })
 
       // letters reset
       gsap.to(letters, {
@@ -231,7 +231,27 @@ useEffect(() => {
             {splitText("My focus is simple: impactful design that helps brands stand out.")}
             </span>
           </p>
-            <button className="cta-btn mt-10 sm:mt-20 relative inline-flex items-center justify-center px-5 py-2.5 rounded bg-slate-900 text-white overflow-hidden">
+            <button className="              
+              cta-btn 
+              relative 
+              inline-flex 
+              items-center 
+              justify-center 
+              px-5 
+              py-2.5 
+              rounded 
+              bg-slate-900 
+              text-white 
+              overflow-hidden
+              cursor-pointer
+              transition-all 
+              duration-300
+              hover:bg-[#6fed53]
+              hover:scale-105
+              hover:shadow-xl
+              mt-16
+              "
+              >
               
               {/* animated bg */}
               <span className="cta-bg absolute inset-0 bg-[#6fed53] scale-0"></span>

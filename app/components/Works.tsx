@@ -17,7 +17,7 @@ export default function Works(){
       index: "01",
       title: "BEAN THEORY",
       image: project1,
-      bg: "#f5efe6", // warm coffee tone
+      bg: "#a1d1b5", // warm coffee tone
       text: "#2d2a26",
       descriptioon:
         "A modern coffee brand identity built around clarity and warmth. The visual system blends minimal typography with earthy tones to create a refined yet approachable brand experience across packaging and digital platforms.",
@@ -27,7 +27,7 @@ export default function Works(){
       index: "02",
       title: "BLOOMERY",
       image: project2,
-      bg: "#f1f5f3", // soft skincare tone
+      bg: "#b8e6f2", // soft skincare tone
       text: "#1f2a26",
       descriptioon:
         "A skincare brand crafted with elegance and softness at its core. The identity focuses on clean layouts, muted color palettes, and subtle typography to communicate trust, purity, and a premium self-care experience.",
@@ -37,7 +37,7 @@ export default function Works(){
       index: "03",
       title: "BEAN THEORY",
       image: project1,
-      bg: "#ece7df",
+      bg: "#a1d1b5",
       text: "#2d2a26",
       descriptioon:
         "An exploration of brand storytelling through packaging and visual identity. Designed to stand out in a crowded market while maintaining simplicity, consistency, and a strong emotional connection with the audience.",
@@ -47,7 +47,7 @@ export default function Works(){
       index: "04",
       title: "BLOOMERY",
       image: project2,
-      bg: "#eef2f0",
+      bg: "#b8e6f2",
       text: "#1f2a26",
       descriptioon:
         "A cohesive branding system designed to elevate product perception. Focused on balance, whitespace, and refined aesthetics to deliver a luxurious and memorable brand presence across touchpoints.",
@@ -195,27 +195,19 @@ const splitWord = (text: string) =>
                       rel="noopener noreferrer"
                     >
                       <button
-                        // className="
-                        //   bg-black 
-                        //   text-white 
-                        //   px-4 
-                        //   py-2 
-                        //   rounded 
-                        //   cursor-pointer
-                        //   transition-all 
-                        //   duration-300
-                        //   hover:bg-[#6fed53]
-                        //   hover:scale-105
-                        //   hover:shadow-xl
-                        // "
-                          className="
-                            px-4 py-2 rounded 
-                            border border-black/20
-                            bg-transparent
-                            transition-all duration-300
-                            hover:bg-black hover:text-white
-                            hover:scale-105
-                          "
+                        className="
+                          bg-black 
+                          text-white 
+                          px-4 
+                          py-2 
+                          rounded 
+                          cursor-pointer
+                          transition-all 
+                          duration-300
+                          hover:bg-[#6fed53]
+                          hover:scale-105
+                          hover:shadow-xl
+                        "
                       >
                         See Project
                       </button>
