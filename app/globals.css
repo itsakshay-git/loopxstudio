@@ -122,6 +122,9 @@ body {
   .mobile-break {
     display: block;
   }
+  .sticky-card-index{
+    font-size: 85px;
+  }
 }
 
 @media (max-width: 1000px) {

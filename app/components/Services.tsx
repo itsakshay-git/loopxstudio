@@ -63,28 +63,28 @@ export default function Services(){
         </div>
         <div className="flex flex-wrap justify-center items-center w-[80%] mx-auto sm:divide-x">
           <div className="py-6 border-b sm:border-b-0 sm:border-r flex justify-center items-center gap-8 p-10">
-            <span className="text-7xl font-medium block">01</span>
-            <p className="uppercase mt-2 tracking-wide text-3xl">Logo Design</p>
+            <span className="text-6xl sm:text-7xl font-medium block">01</span>
+            <p className="uppercase mt-2 tracking-wide text-2xl sm:text-3xl">Logo Design</p>
           </div>
 
           <div className="py-6 border-b sm:border-b-0 sm:border-r flex justify-center items-center gap-5 p-10">
-            <span className="text-7xl font-medium block">02</span>
-            <p className="uppercase mt-2 tracking-wide text-3xl">Brand Identity</p>
+            <span className="text-6xl sm:text-7xl font-medium block">02</span>
+            <p className="uppercase mt-2 tracking-wide text-2xl sm:text-3xl">Brand Identity</p>
           </div>
 
           <div className="py-6 border-b sm:border-b-0 sm:border-r flex justify-center items-center gap-5 p-10">
-            <span className="text-7xl font-medium block">03</span>
-            <p className="uppercase mt-2 tracking-wide text-3xl">Packaging Design</p>
+            <span className="text-6xl sm:text-7xl font-medium block">03</span>
+            <p className="uppercase mt-2 tracking-wide text-2xl sm:text-3xl">Packaging Design</p>
           </div>
 
           <div className="py-6 border-b sm:border-b-0 sm:border-r flex justify-center items-center gap-5 p-10">
-            <span className="text-7xl font-medium block">04</span>
-            <p className="uppercase mt-2 tracking-wide text-3xl">Social Media Creatives</p>
+            <span className="text-6xl sm:text-7xl font-medium block">04</span>
+            <p className="uppercase mt-2 tracking-wide text-2xl sm:text-3xl">Social Media Creatives</p>
           </div>
 
           <div className="py-6 flex justify-center items-center gap-5 p-10">
-            <span className="text-7xl font-medium block">05</span>
-            <p className="uppercase mt-2 tracking-wide text-3xl">Posters</p>
+            <span className="text-6xl sm:text-7xl font-medium block">05</span>
+            <p className="uppercase mt-2 tracking-wide text-2xl sm:text-3xl">Posters</p>
           </div>
 
         </div>
