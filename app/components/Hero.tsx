@@ -75,11 +75,11 @@ export default function Hero() {
       ease: "power1.inOut",
     })
 
-    gsap.set(".hero-span", {
-      scaleX: 1.9, 
-      scaleY: 0.60,
-      transformOrigin: "top left",
-    })
+    // gsap.set(".hero-span", {
+    //   scaleX: 1.9, 
+    //   scaleY: 0.60,
+    //   transformOrigin: "top left",
+    // })
 
     // Hover animations for side spans
     const heroSpans = Array.from(
@@ -88,8 +88,8 @@ export default function Hero() {
     heroSpans.forEach((span) => {
       const enter = () =>
             gsap.to(span, {
-            scaleX: 1.9, 
-            scaleY: 0.60,
+            // scaleX: 1.9, 
+            // scaleY: 0.60,
             rotation: 2,
             color: '#6fed53',
             duration: 0.4,
@@ -97,8 +97,8 @@ export default function Hero() {
             })
       const leave = () =>
               gsap.to(span, {
-              scaleX: 1.9, 
-              scaleY: 0.60,
+              // scaleX: 1.9, 
+              // scaleY: 0.60,
               rotation: 0,
               color: '#000',
               duration: 0.4,
@@ -134,11 +134,10 @@ export default function Hero() {
             width={120}
             height={120}
             className="
-              hero-arrow
               absolute
               left-10 sm:left-10 md:left-10
               top-2 sm:top-40 md:top-35
-              w-[90px] sm:w-[100px] md:w-[200px]
+              w-[100px] sm:w-[100px] md:w-[200px]
               h-auto
               rotate-[-20deg]
               pointer-events-none
@@ -151,11 +150,10 @@ export default function Hero() {
             width={120}
             height={120}
             className="
-              hero-arrow
               absolute
               right-6 sm:right-10 md:right-16
               top-10 sm:top-40 md:top-28
-              w-[60px] sm:w-[100px] md:w-[150px]
+              w-20 sm:w-[100px] md:w-[150px]
               h-auto
               rotate-[-10deg]
               sm:rotate-[-8deg]
@@ -185,29 +183,29 @@ export default function Hero() {
             hero-arrow
             absolute left-4 sm:left-8 md:-left-[50px]
             top-16 sm:top-60
-            text-[15px] sm:text-[16px] md:text-[50px]
+            text-[10px] sm:text-[16px] md:text-[30px]
             cursor-pointer hero-span
 
             font-[MyCustomFont]
-            tracking-[0.01em]
-            leading-[0.85]
+            // tracking-[0.01em]
+            // leading-[0.85]
           "
-          style={{ fontVariationSettings: '"wght" 200, "wdth" 105' }}
+          // style={{ fontVariationSettings: '"wght" 200, "wdth" 105' }}
           >
             <span className="block">Visual</span>
             <span className="block">Storyteller</span>
           </span>
             <span className="
             hero-arrow
-            absolute right-8 sm:-right-6 md:right-4
-            top-8 sm:top-28
-            text-[15px] sm:text-[16px] md:text-[50px]
+            absolute right-2 sm:-right-6 md:-right-16
+            top-6 sm:top-20
+            text-[10px] sm:text-[16px] md:text-[30px]
             cursor-pointer hero-span
 
             font-[MyCustomFont]
-            tracking-[0.01em]
-            leading-[0.85]"
-            style={{ fontVariationSettings: '"wght" 200, "wdth" 105' }}
+            // tracking-[0.01em]
+            // leading-[0.85]"
+            // style={{ fontVariationSettings: '"wght" 200, "wdth" 105' }}
             >
               <span className="block">Brand</span>
               <span className="block">Strategist</span>

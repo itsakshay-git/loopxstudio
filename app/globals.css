@@ -3,7 +3,7 @@
 
 @font-face {
   font-family: "MyCustomFont";
-  src: url("/fonts/ObviouslyVariable.ttf") format("truetype");
+  src: url("/fonts/ObviouslyDemo-Regular.otf") format("truetype");
   font-weight: 100 900;   /* full variable range */
   font-style: normal;
   font-display: swap;
