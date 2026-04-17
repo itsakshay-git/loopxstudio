@@ -170,11 +170,11 @@ const splitWord = (text: string) =>
             style={{ backgroundColor: card.bg, color: card.text }}
           >
           <div className="sticky-card-index">
-            <h1>{card.index}</h1>
+            <h1 className='2xl:text-[110px] 3xl:text-[150px]'>{card.index}</h1>
           </div>
             <div className="sticky-card-content">
               <div className="sticky-card-content-wrapper">
-                <h1 className="sticky-card-header">
+                <h1 className="sticky-card-header lg:text-[16px] xl:text-[16px] 2xl:text-[16px] 3xl:text-[20px]">
                   {card.title}
                 </h1>
                 <div className="sticky-card-img hover:cursor-pointer overflow-hidden shadow-md">
@@ -213,7 +213,7 @@ const splitWord = (text: string) =>
                       </button>
                     </a>
                   </div>
-                  <div className="sticky-card-copy-description">
+                  <div className="sticky-card-copy-description lg:text-[16px] xl:text-[16px] 2xl:text-[16px] 3xl:text-[20px]">
                     <p>{card.descriptioon}</p>
                   </div>
                 </div>

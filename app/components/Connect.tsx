@@ -57,7 +57,7 @@ const splitWord = (text: string) =>
         <div className="w-full bg-gray-300 mb-12"></div>
 
         {/* small heading */}
-        <p className="text-center text-xs sm:text-2xl font-anton tracking-[3px] mb-6">
+        <p className="text-center text-xs sm:text-2xl md:text-2xl lg:text-2xl xl:text-2xl 2xl:text-2xl 3xl:text-3xl font-anton tracking-[3px] mb-6">
           LET’S START THE CONVERSATION
         </p>
 
@@ -65,7 +65,7 @@ const splitWord = (text: string) =>
         <h2
           ref={titleRef}
           className="text-center font-anton text-[#1a1f2b] leading-none
-          text-[2.8rem] sm:text-[4rem] md:text-[6rem] lg:text-[8rem]"
+          text-[2.8rem] sm:text-[4rem] md:text-[6rem] lg:text-[8rem] xl:text-[8rem] 2xl:text-[8rem] 3xl:text-[8rem]"
         >
           {splitWord("GREAT DESIGN")}
           <br />
@@ -84,7 +84,7 @@ const splitWord = (text: string) =>
             "YOUR EMAIL*",
             "HOW CAN I HELP YOU"
           ].map((label, i) => (
-            <div key={i} className="flex flex-col gap-2 w-[90%] sm:w-[80%] md:w-[60%]">
+            <div key={i} className="flex flex-col gap-2 w-[90%] sm:w-[80%] md:w-[60%] lg:w-[60%] xl:w-[60%] 2xl:w-[60%] 3xl:w-[70%]">
               <label className="text-sm sm:text-lg md:text-xl font-anton tracking-[2px] text-black">
                 {label}
               </label>
@@ -99,7 +99,7 @@ const splitWord = (text: string) =>
             <button
               className="
                 mt-10 
-                text-xl font-anton
+                text-xl sm:text-xl md:text-xl lg:text-xl xl:text-xl 2xl:text-xl 3xl:text-[30px] font-anton
                 tracking-wide 
                 flex items-center justify-center gap-3
                 group

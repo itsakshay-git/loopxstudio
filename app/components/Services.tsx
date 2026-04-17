@@ -61,30 +61,30 @@ export default function Services(){
             {splitWord("SERVICES")}
           </h2>
         </div>
-        <div className="flex flex-wrap sm:justify-center sm:items-center w-[80%] sm:mx-auto md:mx-auto lg:mx-[10%] xl:mx-auto sm:divide-x">
+        <div className="flex flex-wrap sm:justify-center sm:items-center w-full sm:mx-auto md:mx-auto lg:mx-[10%] xl:mx-auto 2xl:mx-auto 3xl:mx-auto sm:divide-x">
           <div className="py-6 border-b sm:border-b-0 sm:border-r flex justify-center items-center gap-8 p-10">
             <span className="text-6xl sm:text-7xl font-medium block">01</span>
-            <p className="uppercase mt-2 tracking-wide text-2xl sm:text-3xl md:text-3xl lg:text-2xl xl:text-3xl">Logo Design</p>
+            <p className="uppercase mt-2 tracking-wide text-2xl sm:text-3xl md:text-3xl lg:text-2xl xl:text-3xl 2xl:text-3xl 3xl:text-[40px]">Logo Design</p>
           </div>
 
           <div className="py-6 border-b sm:border-b-0 sm:border-r flex justify-center items-center gap-5 p-10">
             <span className="text-6xl sm:text-7xl font-medium block">02</span>
-            <p className="uppercase mt-2 tracking-wide text-2xl sm:text-3xl md:text-3xl lg:text-2xl xl:text-3xl">Brand Identity</p>
+            <p className="uppercase mt-2 tracking-wide text-2xl sm:text-3xl md:text-3xl lg:text-2xl xl:text-3xl 2xl:text-3xl 3xl:text-[40px]">Brand Identity</p>
           </div>
 
           <div className="py-6 border-b sm:border-b-0 sm:border-r flex justify-center items-center gap-5 p-10">
             <span className="text-6xl sm:text-7xl font-medium block">03</span>
-            <p className="uppercase mt-2 tracking-wide text-2xl sm:text-3xl md:text-3xl lg:text-2xl xl:text-3xl">Packaging Design</p>
+            <p className="uppercase mt-2 tracking-wide text-2xl sm:text-3xl md:text-3xl lg:text-2xl xl:text-3xl 2xl:text-3xl 3xl:text-[40px]">Packaging Design</p>
           </div>
 
           <div className="py-6 border-b sm:border-b-0 sm:border-r flex justify-center items-center gap-5 p-10">
             <span className="text-6xl sm:text-7xl font-medium block">04</span>
-            <p className="uppercase mt-2 tracking-wide text-2xl sm:text-3xl md:text-3xl lg:text-2xl xl:text-3xl">Social Media Creatives</p>
+            <p className="uppercase mt-2 tracking-wide text-2xl sm:text-3xl md:text-3xl lg:text-2xl xl:text-3xl 2xl:text-3xl 3xl:text-[40px]">Social Media Creatives</p>
           </div>
 
           <div className="py-6 flex justify-center items-center gap-5 p-10">
             <span className="text-6xl sm:text-7xl font-medium block">05</span>
-            <p className="uppercase mt-2 tracking-wide text-2xl sm:text-3xl md:text-3xl lg:text-2xl xl:text-3xl">Posters</p>
+            <p className="uppercase mt-2 tracking-wide text-2xl sm:text-3xl md:text-3xl lg:text-2xl xl:text-3xl 2xl:text-3xl 3xl:text-[40px]">Posters</p>
           </div>
 
         </div>

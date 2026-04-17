@@ -129,12 +129,12 @@ export default function Header(){
             height={800}
             priority
             className="
-              w-10 h-10 
+              w-15 h-15 
               transition-all duration-300
               group-hover:scale-110
             "
           />
-          <span className="font-medium transition-colors duration-300 group-hover:text-lime-600">
+          <span className="font-medium transition-colors duration-300 group-hover:text-lime-600 text-[16px] sm:text-[16px] md:text-[16px] lg:text-[16px] xl:text-[16px] 2xl:text-[16px] 3xl:text-[20px]">
             loopxstudio
           </span>
         </Link>
@@ -150,7 +150,7 @@ export default function Header(){
                 key={i}
                 href={item.link}
                 className="
-                  group relative font-bold inline-block
+                  group relative font-semibold inline-block
                   transition-colors duration-300 ease-out
                   hover:text-lime-600
                 "
@@ -161,6 +161,7 @@ export default function Header(){
                     transition-transform duration-300 ease-out
                     will-change-transform
                     group-hover:-translate-y-[2px]
+                    text-[16px] sm:text-[16px] md:text-[16px] lg:text-[16px] xl:text-[16px] 2xl:text-[16px] 3xl:text-[20px]
                   "
                 >
                   {item.label}
@@ -193,7 +194,7 @@ export default function Header(){
             >
               <span className="cta-bg absolute inset-0 bg-[#6fed53] scale-0"></span>
 
-            <span className="relative z-10 cta-text flex font-bold">
+            <span className="relative z-10 cta-text flex font-semibold text-[16px] sm:text-[16px] md:text-[16px] lg:text-[16px] xl:text-[16px] 2xl:text-[16px] 3xl:text-[20px]">
               {"Let's Connect".split("").map((char, i) => (
                 <span key={i} className="cta-letter inline-block">
                   {char === " " ? "\u00A0" : char}

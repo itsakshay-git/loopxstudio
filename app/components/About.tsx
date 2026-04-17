@@ -48,14 +48,25 @@ export default function About() {
       </span>
     ))
 
+// const splitText = (text: string) =>
+//   text.split("").map((ch, i) => (
+//     <span key={i} className="char inline sm:inline-block">
+//       {ch === " " ? (
+//         <span className="inline-block w-2 sm:w-3"></span>
+//       ) : (
+//         ch
+//       )}
+//     </span>
+//   ))
+
 const splitText = (text: string) =>
-  text.split("").map((ch, i) => (
-    <span key={i} className="char inline sm:inline-block">
-      {ch === " " ? (
-        <span className="inline-block w-2 sm:w-3"></span>
-      ) : (
-        ch
-      )}
+  text.split(" ").map((word, wIdx) => (
+    <span key={wIdx} className="inline-block mr-2">
+      {word.split("").map((char, i) => (
+        <span key={i} className="char inline-block">
+          {char}
+        </span>
+      ))}
     </span>
   ))
 
@@ -212,7 +223,7 @@ useEffect(() => {
           <p className="text-center pt-10 text-2xl">Hello</p>
           <p className="text-center text-2xl">i’m</p>
           <h4 className="font-semibold text-center text-4xl">Prajot Ramteke</h4>
-          <p className="about-me text-center text-xl sm:text-2xl md:text-3xl w-[95%] sm:w-[80%] mt-10">
+          <p className="about-me text-center text-xl sm:text-2xl md:text-3xl lg:text-3xl xl:text-3xl 2xl:text-4xl w-[95%] sm:w-[80%] md:w-[80%] lg:w-[80%] xl:w-[80%] 2xl:w-[80%] 3xl:w-[70%] mt-10 leading-relaxed wrap-break-word">
             {splitText("I am a graphic designer with ")}
             <span className="font-bold">
               {splitText("5+ years")}
@@ -257,7 +268,7 @@ useEffect(() => {
               <span className="cta-bg absolute inset-0 bg-[#6fed53] scale-0"></span>
 
               {/* animated text */}
-              <span className="relative z-10 cta-text flex">
+              <span className="relative z-10 cta-text flex text-[16px] sm:text-[16px] md:text-[16px] lg:text-[20px] xl:text-[20px] 2xl:text-[20px] 3xl:text-[20px] font-medium">
                 {"Let's Connect".split("").map((char, i) => (
                   <span key={i} className="cta-letter inline-block">
                     {char === " " ? "\u00A0" : char}

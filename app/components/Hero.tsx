@@ -121,7 +121,7 @@ export default function Hero() {
       <div className="flex flex-col items-center h-full justify-center">
         <div className="w-full text-center mt-0 md:mt-5">
           <div className="hero-strip p-6">
-            <h1 className="text-[5rem] sm:text-8xl md:text-[8rem] lg:text-[8rem] xl:text-[10rem] font-anton text-slate-900 leading-none">
+            <h1 className="text-[5rem] sm:text-8xl md:text-[8rem] lg:text-[8rem] xl:text-[10rem] 2xl:text-[10rem] 3.5xl:text-[11rem] 3xl:text-[13rem] font-anton text-slate-900 leading-none">
               {splitTextToSpans()}
             </h1>
           </div>
@@ -135,8 +135,8 @@ export default function Hero() {
             height={120}
             className="
               absolute
-              left-10 sm:left-10 md:left-10 lg:left-16 xl:left-10
-              top-2 sm:top-40 md:top-35 lg:top-40 xl:top-35
+              left-10 sm:left-10 md:left-10 lg:left-16 xl:left-0 2xl:left-10 3xl:left-10
+              top-2 sm:top-40 md:top-35 lg:top-40 xl:top-35 2xl:top-35 3xl:top-50
               w-[100px] sm:w-[100px] md:w-[200px]
               h-auto
               rotate-[-20deg]
@@ -151,12 +151,12 @@ export default function Hero() {
             height={120}
             className="
               absolute
-              right-6 sm:right-10 md:right-16 lg:right-28 xl:right-16
-              top-10 sm:top-40 md:top-28
+              right-6 sm:right-10 md:right-16 lg:right-28 xl:right-1 2xl:right-10 3xl:right-23
+              top-10 sm:top-40 md:top-28 lg:top-40 xl:top-28 2xl:top-28 3xl:top-35
               w-20 sm:w-[100px] md:w-[150px]
               h-auto
               rotate-[-10deg]
-              sm:rotate-[-8deg]
+              sm:rotate-1
               pointer-events-none
             "
           />
@@ -171,27 +171,31 @@ export default function Hero() {
             className="
             object-cover 
             absolute 
+            -bottom-3
             sm:-bottom-2
             md:-bottom-2
             lg:-bottom-2
-            xl:-bottom-2 
-            -left-4
+            xl:-bottom-2
+            -left-2
             sm:left-11
             md:left-0 
             w-full 
             h-[85vh] 
             sm:h-[500px] 
             md:h-[650px]
-            lg:h-[800px]
-            xl:h-auto
+            lg:h-[700px]
+            xl:h-[800px]
+            2xl:h-[850px]
+            3.5xl:h-[930px]
+            3xl:h-[1080px]
             "
             onLoad={() => setImgLoaded(true)}
           />
           <span className="
             hero-arrow
-            absolute left-6 sm:left-8 md:-left-[50px] lg:left-2.5 xl:-left-[50px]
-            top-16 sm:top-60 md:top-40 lg:top-70 xl:top-40 
-            text-[10px] sm:text-[16px] md:text-[30px] lg:text-[25px] xl:text-[30px]
+            absolute left-6 sm:left-8 md:-left-[50px] lg:left-2.5 xl:-left-[100px] 2xl:-left-[50px] 3xl:-left-30
+            top-16 sm:top-60 md:top-40 lg:top-70 xl:top-60 2xl:top-60 3xl:top-80
+            text-[10px] sm:text-[16px] md:text-[30px] lg:text-[25px] xl:text-[30px] 2xl:text-[30px] 3xl:text-[40px]
             cursor-pointer hero-span
 
             font-[MyCustomFont]
@@ -203,9 +207,9 @@ export default function Hero() {
           </span>
             <span className="
             hero-arrow
-            absolute right-2 sm:-right-6 md:-right-16 lg:right-4 xl:-right-16
+            absolute right-2 sm:-right-6 md:-right-16 lg:right-4 xl:-right-30 2xl:-right-20 3xl:-right-16 
             top-6 sm:top-20
-            text-[10px] sm:text-[16px] md:text-[30px] lg:text-[25px] xl:text-[30px]
+            text-[10px] sm:text-[16px] md:text-[30px] lg:text-[25px] xl:text-[30px] 2xl:text-[30px] 3xl:text-[40px]
             cursor-pointer hero-span
 
             font-[MyCustomFont]
