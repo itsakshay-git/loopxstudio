@@ -93,12 +93,12 @@ useEffect(() => {
 
 
   return (
-      <footer className="pb-[70px] sm:pb-[90px] sm:px-4">
+      <footer className="pb-[70px] sm:pb-[90px] sm:px-20">
 
         <div className="container text-center">
 
           {/* top line */}
-          <div className="w-full h-[1px] bg-gray-300 mb-10"></div>
+          <div className="w-full h-px bg-gray-300 mb-10"></div>
 
           {/* logo symbol */}
           <div className="flex justify-center mb-6">

@@ -117,11 +117,11 @@ export default function Hero() {
   }, [imgLoaded])
 
   return (
-    <section ref={heroRef} className="relative h-[75vh] md:h-[60vh] lg:h-screen xl:h-screen overflow-hidden">
+    <section ref={heroRef} className="relative h-[75vh] md:h-[65vh] lg:h-[45vh] xl:h-screen overflow-hidden">
       <div className="flex flex-col items-center h-full justify-center">
         <div className="w-full text-center mt-0 md:mt-5">
           <div className="hero-strip p-6">
-            <h1 className="text-[5rem] sm:text-8xl md:text-[8rem] lg:text-[8rem] xl:text-[10rem] 2xl:text-[10rem] 3.5xl:text-[11rem] 3xl:text-[13rem] font-anton text-slate-900 leading-none">
+            <h1 className="text-[5rem] sm:text-8xl md:text-[9rem] lg:text-[8rem] xl:text-[10rem] 2xl:text-[10rem] 3.5xl:text-[11rem] 3xl:text-[13rem] font-anton text-slate-900 leading-none">
               {splitTextToSpans()}
             </h1>
           </div>
@@ -182,7 +182,7 @@ export default function Hero() {
             w-full 
             h-[85vh] 
             sm:h-[500px] 
-            md:h-[650px]
+            md:h-[900px]
             lg:h-[700px]
             xl:h-[800px]
             2xl:h-[850px]
