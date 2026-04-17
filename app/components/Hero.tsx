@@ -191,7 +191,7 @@ export default function Hero() {
             hero-arrow
             absolute left-6 sm:left-8 md:-left-[50px] lg:left-2.5 xl:-left-[50px]
             top-16 sm:top-60 md:top-40 lg:top-70 xl:top-40 
-            text-[10px] sm:text-[16px] md:text-[30px] lg:text-[25px] xl:text-[50px]
+            text-[10px] sm:text-[16px] md:text-[30px] lg:text-[25px] xl:text-[30px]
             cursor-pointer hero-span
 
             font-[MyCustomFont]
