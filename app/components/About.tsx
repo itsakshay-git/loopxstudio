@@ -202,7 +202,7 @@ useEffect(() => {
         <div className="bg-gray-900 overflow-hidden">
           <h2
             ref={titleRef}
-            className="text-center font-anton text-white py-5 md:py-10 px-5 text-[4rem] sm:text-8xl md:text-[8rem] lg:text-[10rem] tracking-tight"
+            className="text-center font-anton text-white py-5 md:py-10 px-5 text-[4rem] sm:text-8xl md:text-[8rem] lg:text-[8rem] xl:text-[10rem] tracking-tight"
           >
             {splitWord("ABOUT ME")}
           </h2>

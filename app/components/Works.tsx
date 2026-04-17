@@ -154,8 +154,8 @@ const splitWord = (text: string) =>
             ref={titleRef}
             className="
               text-center font-anton text-black 
-              py-10 px-5 
-              text-[4rem] sm:text-8xl md:text-[8rem] lg:text-[10rem] 
+              py-10 pb-28 px-5 
+              text-[4rem] sm:text-8xl md:text-[8rem] lg:text-[8rem] xl:text-[10rem]
               tracking-tight 
               leading-[0.9] sm:leading-none
             "

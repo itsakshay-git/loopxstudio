@@ -135,12 +135,6 @@ body {
   }
 }
 
-/* @media (max-width: 1024px) and (orientation: portrait) {
-  .sticky-card {
-    height: 50vh;
-  }
-} */
-
 @media (max-width: 1000px) {
   .sticky-card {
     flex-direction: column;
@@ -160,4 +154,7 @@ body {
     flex: 1;
   }
 }
+
+/* @media (min-width: 768px) and (max-width: 1024px) and (orientation: portrait) {
+} */
 

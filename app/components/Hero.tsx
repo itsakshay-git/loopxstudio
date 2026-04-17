@@ -117,17 +117,17 @@ export default function Hero() {
   }, [imgLoaded])
 
   return (
-    <section ref={heroRef} className="relative h-[75vh] md:h-[60vh] lg:h-[70vh] xl:h-screen overflow-hidden">
+    <section ref={heroRef} className="relative h-[75vh] md:h-[60vh] lg:h-screen xl:h-screen overflow-hidden">
       <div className="flex flex-col items-center h-full justify-center">
         <div className="w-full text-center mt-0 md:mt-5">
           <div className="hero-strip p-6">
-            <h1 className="text-[5rem] sm:text-8xl md:text-[8rem] lg:text-[10rem] xl:text-[10rem] font-anton text-slate-900 leading-none">
+            <h1 className="text-[5rem] sm:text-8xl md:text-[8rem] lg:text-[8rem] xl:text-[10rem] font-anton text-slate-900 leading-none">
               {splitTextToSpans()}
             </h1>
           </div>
         </div>
 
-        <div className="relative w-full md:w-full lg:w-full xl:w-1/2 flex justify-center flex-1">
+        <div className="relative w-full md:w-full lg:w-[75%] xl:w-1/2 flex justify-center flex-1">
           <Image
             src="/assets/Arrow.png"
             alt="arrow"
@@ -135,8 +135,8 @@ export default function Hero() {
             height={120}
             className="
               absolute
-              left-10 sm:left-10 md:left-10 lg:left-40 xl:left-10
-              top-2 sm:top-40 md:top-35 lg:top-28 xl:top-35
+              left-10 sm:left-10 md:left-10 lg:left-16 xl:left-10
+              top-2 sm:top-40 md:top-35 lg:top-40 xl:top-35
               w-[100px] sm:w-[100px] md:w-[200px]
               h-auto
               rotate-[-20deg]
@@ -151,7 +151,7 @@ export default function Hero() {
             height={120}
             className="
               absolute
-              right-6 sm:right-10 md:right-16 lg:right-40 xl:right-16
+              right-6 sm:right-10 md:right-16 lg:right-28 xl:right-16
               top-10 sm:top-40 md:top-28
               w-20 sm:w-[100px] md:w-[150px]
               h-auto
@@ -161,14 +161,20 @@ export default function Hero() {
             "
           />
 
-          <img
+          <Image
             ref={imgRef}
             src="/assets/prajyot.png"
             alt="LoopxStudio Hero"
+            width={600}
+            height={900}
+            loading="eager"
             className="
             object-cover 
             absolute 
-            -bottom-2 
+            sm:-bottom-2
+            md:-bottom-2
+            lg:-bottom-2
+            xl:-bottom-2 
             -left-4
             sm:left-11
             md:left-0 
@@ -176,16 +182,16 @@ export default function Hero() {
             h-[85vh] 
             sm:h-[500px] 
             md:h-[650px]
-            lg:h-[980px]
+            lg:h-[800px]
             xl:h-auto
             "
             onLoad={() => setImgLoaded(true)}
           />
           <span className="
             hero-arrow
-            absolute left-4 sm:left-8 md:-left-[50px] lg:left-[60px] xl:-left-[50px]
-            top-16 sm:top-60
-            text-[10px] sm:text-[16px] md:text-[30px]
+            absolute left-6 sm:left-8 md:-left-[50px] lg:left-2.5 xl:-left-[50px]
+            top-16 sm:top-60 md:top-40 lg:top-70 xl:top-40 
+            text-[10px] sm:text-[16px] md:text-[30px] lg:text-[25px] xl:text-[50px]
             cursor-pointer hero-span
 
             font-[MyCustomFont]
@@ -197,9 +203,9 @@ export default function Hero() {
           </span>
             <span className="
             hero-arrow
-            absolute right-2 sm:-right-6 md:-right-16 lg:right-10 xl:-right-16
+            absolute right-2 sm:-right-6 md:-right-16 lg:right-4 xl:-right-16
             top-6 sm:top-20
-            text-[10px] sm:text-[16px] md:text-[30px]
+            text-[10px] sm:text-[16px] md:text-[30px] lg:text-[25px] xl:text-[30px]
             cursor-pointer hero-span
 
             font-[MyCustomFont]
