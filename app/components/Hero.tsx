@@ -117,7 +117,7 @@ export default function Hero() {
   }, [imgLoaded])
 
   return (
-    <section ref={heroRef} className="relative h-[75vh] md:h-[90vh] lg:h-[45vh] xl:h-screen overflow-hidden">
+    <section ref={heroRef} className="relative h-[75vh] md:h-[80vh] lg:h-[45vh] xl:h-screen 2xl:h-screen 3.5xl:h-screen 3xl:h-screen overflow-hidden">
       <div className="flex flex-col items-center h-full justify-center">
         <div className="w-full text-center mt-0 md:mt-5">
           <div className="hero-strip p-6">
@@ -135,7 +135,7 @@ export default function Hero() {
             height={120}
             className="
               absolute
-              left-10 sm:left-10 md:left-10 lg:left-16 xl:left-0 2xl:left-10 3xl:left-10
+              left-10 sm:left-10 md:left-10 lg:left-12 xl:left-0 2xl:left-10 3xl:left-10
               top-2 sm:top-40 md:top-35 lg:top-40 xl:top-35 2xl:top-35 3xl:top-50
               w-[100px] sm:w-[100px] md:w-[200px]
               h-auto
@@ -151,8 +151,8 @@ export default function Hero() {
             height={120}
             className="
               absolute
-              right-6 sm:right-10 md:right-16 lg:right-28 xl:right-1 2xl:right-10 3xl:right-23
-              top-10 sm:top-40 md:top-28 lg:top-40 xl:top-28 2xl:top-28 3xl:top-35
+              right-6 sm:right-10 md:right-16 lg:right-14 xl:right-1 2xl:right-10 3xl:right-23
+              top-10 sm:top-40 md:top-28 lg:top-30 xl:top-28 2xl:top-28 3xl:top-35
               w-20 sm:w-[100px] md:w-[150px]
               h-auto
               rotate-[-10deg]
@@ -193,7 +193,7 @@ export default function Hero() {
           />
           <span className="
             hero-arrow
-            absolute left-6 sm:left-8 md:-left-[50px] lg:left-2.5 xl:-left-[100px] 2xl:-left-[50px] 3xl:-left-30
+            absolute left-6 sm:left-8 md:-left-[50px] lg:left-2 xl:-left-[100px] 2xl:-left-[50px] 3xl:-left-30
             top-16 sm:top-60 md:top-40 lg:top-70 xl:top-60 2xl:top-60 3xl:top-80
             text-[10px] sm:text-[16px] md:text-[30px] lg:text-[25px] xl:text-[30px] 2xl:text-[30px] 3xl:text-[40px]
             cursor-pointer hero-span

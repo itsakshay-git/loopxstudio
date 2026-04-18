@@ -61,7 +61,7 @@ export default function Services(){
             {splitWord("SERVICES")}
           </h2>
         </div>
-        <div className="flex flex-wrap sm:justify-center sm:items-center w-full sm:mx-auto md:mx-auto lg:mx-[10%] xl:mx-auto 2xl:mx-auto 3xl:mx-auto 3.5xl:mx-auto sm:divide-x">
+        <div className="flex flex-wrap sm:justify-center sm:items-center w-full sm:mx-auto md:mx-auto lg:mx-0 xl:mx-auto 2xl:mx-auto 3xl:mx-auto 3.5xl:mx-auto sm:divide-x">
           <div className="py-6 sm:py-1 border-b sm:border-b-0 sm:border-r flex sm:justify-center items-center gap-11 p-10 w-full sm:w-auto mx-5 sm:mx-0">
             <span className="text-6xl sm:text-7xl md:text-7xl lg:text-7xl xl:text-7xl 2xl:text-7xl 3.5xl:text-8xl 3xl:text-8xl font-medium block">01</span>
             <p className="uppercase mt-2 tracking-wide text-2xl sm:text-3xl md:text-3xl lg:text-2xl xl:text-3xl 2xl:text-3xl 3.5xl:text-[40px] 3xl:text-[50px]">Logo Design</p>
