@@ -222,7 +222,7 @@ useEffect(() => {
         <div className="pb-12 sm:p-6 rounded flex justify-center items-center flex-col relative">
           <p className="text-center pt-10 text-2xl">Hello</p>
           <p className="text-center text-2xl">i’m</p>
-          <h4 className="font-semibold text-center text-4xl">Prajot Ramteke</h4>
+          <h4 className="font-semibold text-center text-4xl sm:text-4xl md:text-4xl lg:text-4xl xl:text-4xl 2xl:text-4xl 3.5xl:text-5xl 3xl:text-5xl">Prajot Ramteke</h4>
           <p className="about-me text-center text-xl sm:text-2xl md:text-3xl lg:text-3xl xl:text-3xl 2xl:text-3xl 3.5xl:text-4xl 3xl:text-4xl w-[95%] sm:w-[80%] md:w-[80%] lg:w-[80%] xl:w-[80%] 2xl:w-[80%] 3xl:w-[70%] mt-10 leading-relaxed wrap-break-word">
             {splitText("I am a graphic designer with ")}
             <span className="font-bold">

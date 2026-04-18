@@ -117,7 +117,7 @@ export default function Hero() {
   }, [imgLoaded])
 
   return (
-    <section ref={heroRef} className="relative h-[75vh] md:h-[65vh] lg:h-[45vh] xl:h-screen overflow-hidden">
+    <section ref={heroRef} className="relative h-[75vh] md:h-[90vh] lg:h-[45vh] xl:h-screen overflow-hidden">
       <div className="flex flex-col items-center h-full justify-center">
         <div className="w-full text-center mt-0 md:mt-5">
           <div className="hero-strip p-6">
