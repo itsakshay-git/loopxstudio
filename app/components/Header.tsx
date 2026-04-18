@@ -11,53 +11,9 @@ export default function Header(){
   const buttons = document.querySelectorAll(".cta-btn")
 
   buttons.forEach((btn) => {
-    // const bg = btn.querySelector(".cta-bg") as HTMLElement
-
-    // const getDirection = (e: MouseEvent, el: Element) => {
-    //   const rect = el.getBoundingClientRect()
-    //   const x = e.clientX - rect.left
-    //   const y = e.clientY - rect.top
-
-    //   const top = y
-    //   const bottom = rect.height - y
-    //   const left = x
-    //   const right = rect.width - x
-
-    //   const min = Math.min(top, bottom, left, right)
-
-    //   switch (min) {
-    //     case top: return "top"
-    //     case bottom: return "bottom"
-    //     case left: return "left"
-    //     case right: return "right"
-    //     default: return "top"
-    //   }
-    // }
 
     const enter = (evt: Event) => {
       const e = evt as MouseEvent
-
-      // const dir = getDirection(e, btn)
-
-      // let x = 0, y = 0
-      // if (dir === "top") y = -100
-      // if (dir === "bottom") y = 100
-      // if (dir === "left") x = -100
-      // if (dir === "right") x = 100
-
-      // gsap.set(bg, { xPercent: x, yPercent: y, scale: 1 })
-
-      // gsap.to(bg, {
-      //   xPercent: 0,
-      //   yPercent: 0,
-      //   duration: 0.5,
-      //   ease: "power3.out",
-      // })
-
-      // gsap.to(btn.querySelector("span:last-child"), {
-      //   color: "#000",
-      //   duration: 0.3,
-      // })
 
       const letters = btn.querySelectorAll(".cta-letter")
 
@@ -75,26 +31,6 @@ export default function Header(){
 
     const leave = (evt: Event) => {
       const e = evt as MouseEvent
-
-      // const dir = getDirection(e, btn)
-
-      // let x = 0, y = 0
-      // if (dir === "top") y = -100
-      // if (dir === "bottom") y = 100
-      // if (dir === "left") x = -100
-      // if (dir === "right") x = 100
-
-      // gsap.to(bg, {
-      //   xPercent: x,
-      //   yPercent: y,
-      //   duration: 0.4,
-      //   ease: "power3.in",
-      // })
-
-      // gsap.to(btn.querySelector("span:last-child"), {
-      //   color: "#fff",
-      //   duration: 0.3,
-      // })
 
       const letters = btn.querySelectorAll(".cta-letter")
 
