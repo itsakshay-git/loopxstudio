@@ -100,8 +100,17 @@ export default function Header(){
 //   }
 // }, [])
 
+
+useEffect(() => {
+  if (open) {
+    document.body.style.overflow = "hidden"
+  } else {
+    document.body.style.overflow = "auto"
+  }
+}, [open])
+
   return (
-    <header className="py-4 md:py-6">
+    <header className="py-4 md:py-6 relative z-50 h-[72px]">
       <div className="w-full flex items-center justify-between pl-2 sm:pl-8 pr-8">
         <Link href="/" className="flex items-center gap-2 sm:gap-3 group">
           <Image
@@ -245,64 +254,89 @@ export default function Header(){
 
       {/* mobile menu */}
       {open && (
-        <div className="md:hidden mt-4">
-          <div className="container flex flex-col gap-3">
-            <a
-              href="#about"
-              className="
-                font-bold
-                transition-all duration-300 ease-out
+        <div className="fixed inset-0 z-40 md:hidden pointer-events-none">
 
-                hover:text-lime-600
-                hover:-translate-y-[2px]
-                hover:tracking-wide
-              "
-            >
-              About me
-            </a>
-            <a
-              href="#works"
-              className="
-                font-bold
-                transition-all duration-300 ease-out
+        {/* backdrop */}
+        <div
+          onClick={() => setOpen(false)}
+          className={`
+            absolute top-[72px] left-0 right-0 bottom-0
+            bg-black/30 backdrop-blur-md
+            transition-all duration-300 ease-out
+            ${open ? "opacity-100 pointer-events-auto" : "opacity-0"}
+          `}
+        />
 
-                hover:text-lime-600
-                hover:-translate-y-[2px]
-                hover:tracking-wide
-              "
-            >
-              Works
-            </a>
-            <a
-              href="#services"
-              className="
-                font-bold
-                transition-all duration-300 ease-out
+        {/* menu */}
+        <div
+          className={`
+            absolute top-[72px] left-0 w-full
+            bg-white/80 backdrop-blur-xl
+            border border-white/30
+            rounded-b-2xl shadow-2xl
+            p-6 flex flex-col gap-6
 
-                hover:text-lime-600
-                hover:-translate-y-[2px]
-                hover:tracking-wide
-              "
-            >
-              Services
-            </a>
-            <a
-              href="#connect"
-              className="
-                px-4 py-2 
-                bg-slate-900 text-white 
-                rounded
-                font-bold
-                transition-all duration-300 ease-out
+            transform transition-all duration-500
+            ease-[cubic-bezier(0.22,1,0.36,1)]
 
-                hover:bg-[#6fed53]
-                hover:text-black
-                hover:-translate-y-[2px]
-                hover:shadow-[0_6px_20px_rgba(111,237,83,0.4)]
-              "
+            ${open 
+              ? "translate-y-0 opacity-100 scale-100 pointer-events-auto" 
+              : "-translate-y-8 opacity-0 scale-95"}
+          `}
+        >
+
+            {[
+              { label: "About me", link: "#about" },
+              { label: "Works", link: "#works" },
+              { label: "Services", link: "#services" },
+            ].map((item) => (
+              <button
+                key={item.link}
+                onClick={() => {
+                  const el = document.querySelector<HTMLElement>(item.link)
+
+                  if (!el) return
+
+                  if (lenis) {
+                    lenis.scrollTo(el, {
+                      duration: 1.2,
+                      easing: (t) => 1 - Math.pow(1 - t, 3),
+                    })
+                  } else {
+                    el.scrollIntoView({ behavior: "smooth" })
+                  }
+
+                  setOpen(false) // close menu
+                }}
+                className="text-left font-bold text-lg hover:text-lime-600 transition"
+              >
+                {item.label}
+              </button>
+            ))}
+
+            {/* CTA */}
+            <button
+              onClick={() => {
+                const el = document.querySelector<HTMLElement>("#connect")
+
+                if (!el) return
+
+                if (lenis) {
+                  lenis.scrollTo(el, {
+                    duration: 1.2,
+                    easing: (t) => 1 - Math.pow(1 - t, 3),
+                  })
+                } else {
+                  el.scrollIntoView({ behavior: "smooth" })
+                }
+
+                setOpen(false)
+              }}
+              className="mt-4 px-4 py-3 bg-slate-900 text-white rounded font-bold hover:bg-[#6fed53] hover:text-black transition"
             >
               Let's Connect
-            </a>
+            </button>
+
           </div>
         </div>
       )}
