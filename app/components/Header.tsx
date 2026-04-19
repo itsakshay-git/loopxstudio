@@ -175,7 +175,7 @@ useEffect(() => {
               justify-center 
               px-5 
               py-2.5 
-              rounded 
+              rounded-md
               bg-slate-900 
               text-white 
               overflow-hidden

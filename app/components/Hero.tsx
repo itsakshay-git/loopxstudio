@@ -136,7 +136,7 @@ export default function Hero() {
             className="
               absolute
               left-10 sm:left-10 md:left-10 lg:left-12 xl:left-0 2xl:left-10 3xl:left-10
-              top-2 sm:top-40 md:top-35 lg:top-40 xl:top-35 2xl:top-35 3xl:top-50
+              top-6 sm:top-40 md:top-35 lg:top-40 xl:top-35 2xl:top-35 3xl:top-50
               w-[100px] sm:w-[100px] md:w-[200px]
               h-auto
               rotate-[-20deg]
@@ -194,7 +194,7 @@ export default function Hero() {
           <span className="
             hero-arrow
             absolute left-6 sm:left-8 md:-left-[50px] lg:left-2 xl:-left-[100px] 2xl:-left-[50px] 3xl:-left-30
-            top-16 sm:top-60 md:top-40 lg:top-70 xl:top-60 2xl:top-60 3xl:top-80
+            top-20 sm:top-60 md:top-40 lg:top-70 xl:top-60 2xl:top-60 3xl:top-80
             text-[10px] sm:text-[16px] md:text-[30px] lg:text-[25px] xl:text-[30px] 2xl:text-[30px] 3xl:text-[40px]
             cursor-pointer hero-span
 
