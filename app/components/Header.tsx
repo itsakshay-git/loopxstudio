@@ -110,7 +110,7 @@ useEffect(() => {
 }, [open])
 
   return (
-    <header className="py-4 md:py-6 relative z-50 h-[72px]">
+    <header className="py-4 md:py-6 relative h-[90px]">
       <div className="w-full flex items-center justify-between pl-2 sm:pl-8 pr-8">
         <Link href="/" className="flex items-center gap-2 sm:gap-3 group">
           <Image
