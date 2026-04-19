@@ -4,57 +4,126 @@ import Link from "next/link"
 import Image from "next/image"
 import { useEffect, useRef } from "react"
 import gsap from "gsap"
+import { useLenis } from "lenis/react"
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger)
 
 export default function Footer() {
 
+  const lenis = useLenis();
+
   const brandRef = useRef<HTMLHeadingElement | null>(null)
 
-    useEffect(() => {
-    const items = document.querySelectorAll(".nav-item")
+  useEffect(() => {
+    if (!lenis) return
 
-    items.forEach((item) => {
-      const left = item.querySelector(".bracket-left")
-      const right = item.querySelector(".bracket-right")
+    lenis.on("scroll", ScrollTrigger.update)
+  }, [lenis])
 
-      const enter = () => {
-        gsap.to(left, {
-          x: -8,
-          scale: 1.08,
-          duration: 0.35,
-          ease: "expo.out",
-        })
+  //   useEffect(() => {
+  //   const items = document.querySelectorAll(".nav-item")
 
-        gsap.to(right, {
-          x: 8,
-          scale: 1.08,
-          duration: 0.35,
-          ease: "expo.out",
-          delay: 0.03,
-        })
-      }
+  //   items.forEach((item) => {
+  //     const left = item.querySelector(".bracket-left")
+  //     const right = item.querySelector(".bracket-right")
 
-      const leave = () => {
-        gsap.to([left, right], {
-          x: 0,
-          scale: 1,
-          duration: 0.3,
-          ease: "power2.out",
-        })
-      }
+  //     const enter = () => {
+  //       gsap.to(left, {
+  //         x: -8,
+  //         scale: 1.08,
+  //         duration: 0.35,
+  //         ease: "expo.out",
+  //       })
 
-      item.addEventListener("mouseenter", enter)
-      item.addEventListener("mouseleave", leave)
-    })
+  //       gsap.to(right, {
+  //         x: 8,
+  //         scale: 1.08,
+  //         duration: 0.35,
+  //         ease: "expo.out",
+  //         delay: 0.03,
+  //       })
+  //     }
 
-    return () => {
-      items.forEach((item) => {
-        item.replaceWith(item.cloneNode(true))
-      })
-    }
-  }, [])
+  //     const leave = () => {
+  //       gsap.to([left, right], {
+  //         x: 0,
+  //         scale: 1,
+  //         duration: 0.3,
+  //         ease: "power2.out",
+  //       })
+  //     }
+
+  //     item.addEventListener("mouseenter", enter)
+  //     item.addEventListener("mouseleave", leave)
+  //   })
+
+  //   return () => {
+  //     items.forEach((item) => {
+  //       item.replaceWith(item.cloneNode(true))
+  //     })
+  //   }
+  // }, [])
 
   // BRAND HOVER ANIMATION
+
+
+  type NavHandler = {
+  item: Element
+  enter: () => void
+  leave: () => void
+}
+
 useEffect(() => {
+  const items = document.querySelectorAll(".nav-item")
+
+  const handlers: NavHandler[] = []
+
+  items.forEach((item) => {
+    const left = item.querySelector(".bracket-left")
+    const right = item.querySelector(".bracket-right")
+
+    const enter = () => {
+      gsap.to(left, {
+        x: -8,
+        scale: 1.08,
+        duration: 0.35,
+        ease: "expo.out",
+      })
+
+      gsap.to(right, {
+        x: 8,
+        scale: 1.08,
+        duration: 0.35,
+        ease: "expo.out",
+        delay: 0.03,
+      })
+    }
+
+    const leave = () => {
+      gsap.to([left, right], {
+        x: 0,
+        scale: 1,
+        duration: 0.3,
+        ease: "power2.out",
+      })
+    }
+
+    item.addEventListener("mouseenter", enter)
+    item.addEventListener("mouseleave", leave)
+
+    handlers.push({ item, enter, leave })
+  })
+
+  return () => {
+    handlers.forEach(({ item, enter, leave }) => {
+      item.removeEventListener("mouseenter", enter)
+      item.removeEventListener("mouseleave", leave)
+    })
+  }
+}, [])
+
+  useEffect(() => {
   const brand = brandRef.current
   if (!brand) return
 
@@ -141,22 +210,30 @@ useEffect(() => {
                 font-anton
               ">
 
-            {[
-              { label: "ABOUT", link: "#about" },
-              { label: "WORKS", link: "#works" },
-              { label: "SERVICE", link: "#services" },
-              { label: "LETS CONNECT", link: "#connect" }
-            ].map((item, i) => (
-              <a
-                key={i}
-                href={item.link}
-                className="nav-item flex items-center gap-1 hover:text-lime-600 whitespace-nowrap"
-              >
-                <span className="bracket-left inline-block origin-right will-change-transform">[</span>
-                <span className="transition-all group-hover:tracking-wider">{item.label}</span>
-                <span className="bracket-right inline-block origin-left will-change-transform">]</span>
-              </a>
-            ))}
+              {[
+                { label: "ABOUT", link: "about" },
+                { label: "WORKS", link: "works" },
+                { label: "SERVICE", link: "services" },
+                { label: "LETS CONNECT", link: "connect" }
+              ].map((item, i) => (
+                <button
+                  key={i}
+                  onClick={() => {
+                    const el = document.getElementById(item.link)
+                    if (!el || !lenis) return
+
+                    lenis.scrollTo(el, {
+                      duration: 1.2,
+                      easing: (t) => 1 - Math.pow(1 - t, 3),
+                    })
+                  }}
+                  className="nav-item flex items-center gap-1 hover:text-lime-600 whitespace-nowrap"
+                >
+                  <span className="bracket-left inline-block origin-right will-change-transform">[</span>
+                  <span>{item.label}</span>
+                  <span className="bracket-right inline-block origin-left will-change-transform">]</span>
+                </button>
+              ))}
 
           </div>
 

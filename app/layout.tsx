@@ -2,6 +2,7 @@ import './globals.css'
 import Header from './components/Header'
 import Footer from './components/Footer'
 import PreloaderWrapper from './components/PreloaderWrapper'
+import { ReactLenis } from "lenis/react"
 
 export const metadata = {
   title: 'LoopxStudio — Brand Designer',
@@ -13,9 +14,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en">
       <body>
         <PreloaderWrapper>
+        <ReactLenis root>
           <Header />
           <main className="min-h-screen">{children}</main>
           <Footer />
+        </ReactLenis>
         </PreloaderWrapper>
       </body>
     </html>

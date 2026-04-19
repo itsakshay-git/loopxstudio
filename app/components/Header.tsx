@@ -3,20 +3,68 @@ import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import gsap from 'gsap'
+import { useLenis } from "lenis/react"
 
 export default function Header(){
-  const [open,setOpen]=useState(false)
+  const [open,setOpen]=useState(false);
+  const lenis = useLenis()
 
-  useEffect(() => {
+//   useEffect(() => {
+//   const buttons = document.querySelectorAll(".cta-btn")
+
+//   buttons.forEach((btn) => {
+
+//     const enter = (evt: Event) => {
+//       const e = evt as MouseEvent
+
+//       const letters = btn.querySelectorAll(".cta-letter")
+
+//       gsap.fromTo(
+//         letters,
+//         { y: 0 },
+//         {
+//           y: -4,
+//           stagger: 0.02,
+//           duration: 0.3,
+//           ease: "power2.out",
+//         }
+//       )
+//     }
+
+//     const leave = (evt: Event) => {
+//       const e = evt as MouseEvent
+
+//       const letters = btn.querySelectorAll(".cta-letter")
+
+//       gsap.to(letters, {
+//         y: 0,
+//         stagger: 0.02,
+//         duration: 0.25,
+//         ease: "power2.out",
+//       })
+//     }
+
+//     btn.addEventListener("mouseenter", enter)
+//     btn.addEventListener("mouseleave", leave)
+//   })
+
+
+//   return () => {
+//     document.querySelectorAll(".cta-btn").forEach((btn) => {
+//       btn.replaceWith(btn.cloneNode(true))
+//     })
+//   }
+// }, [])
+
+useEffect(() => {
   const buttons = document.querySelectorAll(".cta-btn")
 
+  const handlers: { btn: Element; enter: () => void; leave: () => void }[] = []
+
   buttons.forEach((btn) => {
+    const letters = btn.querySelectorAll(".cta-letter")
 
-    const enter = (evt: Event) => {
-      const e = evt as MouseEvent
-
-      const letters = btn.querySelectorAll(".cta-letter")
-
+    const enter = () => {
       gsap.fromTo(
         letters,
         { y: 0 },
@@ -29,11 +77,7 @@ export default function Header(){
       )
     }
 
-    const leave = (evt: Event) => {
-      const e = evt as MouseEvent
-
-      const letters = btn.querySelectorAll(".cta-letter")
-
+    const leave = () => {
       gsap.to(letters, {
         y: 0,
         stagger: 0.02,
@@ -44,12 +88,14 @@ export default function Header(){
 
     btn.addEventListener("mouseenter", enter)
     btn.addEventListener("mouseleave", leave)
+
+    handlers.push({ btn, enter, leave })
   })
 
-
   return () => {
-    document.querySelectorAll(".cta-btn").forEach((btn) => {
-      btn.replaceWith(btn.cloneNode(true))
+    handlers.forEach(({ btn, enter, leave }) => {
+      btn.removeEventListener("mouseenter", enter)
+      btn.removeEventListener("mouseleave", leave)
     })
   }
 }, [])
@@ -82,14 +128,20 @@ export default function Header(){
               { label: "Works", link: "#works" },
               { label: "Services", link: "#services" }
             ].map((item, i) => (
-              <a
-                key={i}
-                href={item.link}
-                className="
-                  group relative font-semibold inline-block
-                  transition-colors duration-300 ease-out
-                  hover:text-lime-600
-                "
+              <button
+                key={item.link}
+                onClick={() => {
+                  if (!lenis) return
+
+                  const el = document.querySelector<HTMLElement>(item.link)
+                  if (!el) return
+
+                  lenis.scrollTo(el, {
+                    duration: 1.2,
+                    easing: (t) => 1 - Math.pow(1 - t, 3),
+                  })
+                }}
+                className="group relative font-semibold inline-block transition-colors duration-300 ease-out hover:text-lime-600"
               >
                 <span
                   className="
@@ -102,12 +154,19 @@ export default function Header(){
                 >
                   {item.label}
                 </span>
-              </a>
+              </button>
             ))}
 
           {/* CTA */}
-            <a
-              href="#connect"
+            <button
+              onClick={() => {
+                  console.log("CTA CLICKED")
+
+                  const el = document.querySelector("#connect")
+                  console.log("ELEMENT:", el)
+
+                  console.log("LENIS:", lenis)
+              }}
               className="
               cta-btn 
               relative 
@@ -128,16 +187,16 @@ export default function Header(){
               hover:shadow-xl
               "
             >
-              <span className="cta-bg absolute inset-0 bg-[#6fed53] scale-0"></span>
+              <span className="cta-bg pointer-events-none absolute inset-0 bg-[#6fed53] scale-0"></span>
 
             <span className="relative z-10 cta-text flex font-semibold text-[16px] sm:text-[16px] md:text-[16px] lg:text-[16px] xl:text-[16px] 2xl:text-[16px] 3xl:text-[20px]">
               {"Let's Connect".split("").map((char, i) => (
-                <span key={i} className="cta-letter inline-block">
+                <span key={i} className="cta-letter inline-block pointer-events-none">
                   {char === " " ? "\u00A0" : char}
                 </span>
               ))}
             </span>
-            </a>
+            </button>
 
         </nav>
 
