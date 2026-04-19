@@ -7,7 +7,7 @@ import { useLenis } from "lenis/react"
 
 export default function Header(){
   const [open,setOpen]=useState(false);
-  const lenis = useLenis()
+  const lenis = useLenis();
 
 //   useEffect(() => {
 //   const buttons = document.querySelectorAll(".cta-btn")
@@ -56,49 +56,49 @@ export default function Header(){
 //   }
 // }, [])
 
-useEffect(() => {
-  const buttons = document.querySelectorAll(".cta-btn")
+// useEffect(() => {
+//   const buttons = document.querySelectorAll(".cta-btn")
 
-  const handlers: { btn: Element; enter: () => void; leave: () => void }[] = []
+//   const handlers: { btn: Element; enter: () => void; leave: () => void }[] = []
 
-  buttons.forEach((btn) => {
-    const letters = btn.querySelectorAll(".cta-letter")
+//   buttons.forEach((btn) => {
+//     const letters = btn.querySelectorAll(".cta-letter")
 
-    const enter = () => {
-      gsap.fromTo(
-        letters,
-        { y: 0 },
-        {
-          y: -4,
-          stagger: 0.02,
-          duration: 0.3,
-          ease: "power2.out",
-        }
-      )
-    }
+//     const enter = () => {
+//       gsap.fromTo(
+//         letters,
+//         { y: 0 },
+//         {
+//           y: -4,
+//           stagger: 0.02,
+//           duration: 0.3,
+//           ease: "power2.out",
+//         }
+//       )
+//     }
 
-    const leave = () => {
-      gsap.to(letters, {
-        y: 0,
-        stagger: 0.02,
-        duration: 0.25,
-        ease: "power2.out",
-      })
-    }
+//     const leave = () => {
+//       gsap.to(letters, {
+//         y: 0,
+//         stagger: 0.02,
+//         duration: 0.25,
+//         ease: "power2.out",
+//       })
+//     }
 
-    btn.addEventListener("mouseenter", enter)
-    btn.addEventListener("mouseleave", leave)
+//     btn.addEventListener("mouseenter", enter)
+//     btn.addEventListener("mouseleave", leave)
 
-    handlers.push({ btn, enter, leave })
-  })
+//     handlers.push({ btn, enter, leave })
+//   })
 
-  return () => {
-    handlers.forEach(({ btn, enter, leave }) => {
-      btn.removeEventListener("mouseenter", enter)
-      btn.removeEventListener("mouseleave", leave)
-    })
-  }
-}, [])
+//   return () => {
+//     handlers.forEach(({ btn, enter, leave }) => {
+//       btn.removeEventListener("mouseenter", enter)
+//       btn.removeEventListener("mouseleave", leave)
+//     })
+//   }
+// }, [])
 
   return (
     <header className="py-4 md:py-6">
@@ -159,13 +159,43 @@ useEffect(() => {
 
           {/* CTA */}
             <button
+            onMouseEnter={(e) => {
+              const letters = e.currentTarget.querySelectorAll(".cta-letter")
+
+              gsap.fromTo(
+                letters,
+                { y: 0 },
+                {
+                  y: -4,
+                  stagger: 0.02,
+                  duration: 0.3,
+                  ease: "power2.out",
+                }
+              )
+            }}
+            onMouseLeave={(e) => {
+              const letters = e.currentTarget.querySelectorAll(".cta-letter")
+
+              gsap.to(letters, {
+                y: 0,
+                stagger: 0.02,
+                duration: 0.25,
+                ease: "power2.out",
+              })
+            }}
               onClick={() => {
-                  console.log("CTA CLICKED")
+                const el = document.querySelector<HTMLElement>("#connect")
 
-                  const el = document.querySelector("#connect")
-                  console.log("ELEMENT:", el)
+                if (!el) return
 
-                  console.log("LENIS:", lenis)
+                if (lenis) {
+                  lenis.scrollTo(el, {
+                    duration: 1.2,
+                    easing: (t) => 1 - Math.pow(1 - t, 3),
+                  })
+                } else {
+                  el.scrollIntoView({ behavior: "smooth" })
+                }
               }}
               className="
               cta-btn 

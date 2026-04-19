@@ -1,6 +1,13 @@
 @import url('https://fonts.googleapis.com/css2?family=Anton&display=swap');
 @import "tailwindcss";
 
+@theme {
+  --breakpoint-3.5xl: 100rem;  /* 1600px */
+  --breakpoint-3xl: 120rem;  /* 1920px */
+  --breakpoint-4xl: 140rem;  /* 2240px */
+  --breakpoint-5xl: 160rem;  /* 2560px */
+}
+
 @font-face {
   font-family: "MyCustomFont";
   src: url("/fonts/ObviouslyDemo-Regular.otf") format("truetype");
@@ -9,12 +16,6 @@
   font-display: swap;
 }
 
-@theme {
-  --breakpoint-3.5xl: 100rem;  /* 1600px */
-  --breakpoint-3xl: 120rem;  /* 1920px */
-  --breakpoint-4xl: 140rem;  /* 2240px */
-  --breakpoint-5xl: 160rem;  /* 2560px */
-}
 
 /* Basic resets */
 html,body,#__next {

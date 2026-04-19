@@ -4,11 +4,13 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Image from "next/image";
+import { useLenis } from "lenis/react"
 
 gsap.registerPlugin(ScrollTrigger)
 
 export default function About() {
-  const titleRef = useRef<HTMLHeadingElement | null>(null)
+  const titleRef = useRef<HTMLHeadingElement | null>(null);
+  const lenis = useLenis();
 
   useEffect(() => {
     if (!titleRef.current) return
@@ -94,12 +96,12 @@ const splitText = (text: string) =>
   })
 }, [])
 
-useEffect(() => {
-  const buttons = document.querySelectorAll(".cta-btn")
+// useEffect(() => {
+  // const buttons = document.querySelectorAll(".cta-btn")
 
-  buttons.forEach((btn) => {
+  // buttons.forEach((btn) => {
     // const bg = btn.querySelector(".cta-bg") as HTMLElement
-    const letters = btn.querySelectorAll(".cta-letter")
+    // const letters = btn.querySelectorAll(".cta-letter")
 
     // const getDirection = (e: MouseEvent, el: Element) => {
     //   const rect = el.getBoundingClientRect()
@@ -122,8 +124,8 @@ useEffect(() => {
     //   }
     // }
 
-    const enter = (evt: Event) => {
-      const e = evt as MouseEvent
+    // const enter = (evt: Event) => {
+    //   const e = evt as MouseEvent
       // const dir = getDirection(e, btn)
 
       // let x = 0, y = 0
@@ -148,20 +150,20 @@ useEffect(() => {
       // })
 
       // letters animation
-      gsap.fromTo(
-        letters,
-        { y: 0 },
-        {
-          y: -4,
-          stagger: 0.02,
-          duration: 0.3,
-          ease: "power2.out",
-        }
-      )
-    }
+    //   gsap.fromTo(
+    //     letters,
+    //     { y: 0 },
+    //     {
+    //       y: -4,
+    //       stagger: 0.02,
+    //       duration: 0.3,
+    //       ease: "power2.out",
+    //     }
+    //   )
+    // }
 
-    const leave = (evt: Event) => {
-      const e = evt as MouseEvent
+    // const leave = (evt: Event) => {
+    //   const e = evt as MouseEvent
       // const dir = getDirection(e, btn)
 
       // let x = 0, y = 0
@@ -185,24 +187,24 @@ useEffect(() => {
       // })
 
       // letters reset
-      gsap.to(letters, {
-        y: 0,
-        stagger: 0.02,
-        duration: 0.25,
-        ease: "power2.out",
-      })
-    }
+  //     gsap.to(letters, {
+  //       y: 0,
+  //       stagger: 0.02,
+  //       duration: 0.25,
+  //       ease: "power2.out",
+  //     })
+  //   }
 
-    btn.addEventListener("mouseenter", enter)
-    btn.addEventListener("mouseleave", leave)
-  })
+  //   btn.addEventListener("mouseenter", enter)
+  //   btn.addEventListener("mouseleave", leave)
+  // })
 
-  return () => {
-    document.querySelectorAll(".cta-btn").forEach((btn) => {
-      btn.replaceWith(btn.cloneNode(true))
-    })
-  }
-}, [])
+//   return () => {
+//     document.querySelectorAll(".cta-btn").forEach((btn) => {
+//       btn.replaceWith(btn.cloneNode(true))
+//     })
+//   }
+// }, [])
 
 
 
@@ -242,7 +244,43 @@ useEffect(() => {
             {splitText("My focus is simple: impactful design that helps brands stand out.")}
             </span>
           </p>
-            <button className="              
+            <button
+              onMouseEnter={(e) => {
+                const letters = e.currentTarget.querySelectorAll(".cta-letter")
+
+                gsap.fromTo(letters, { y: 0 }, {
+                  y: -4,
+                  stagger: 0.02,
+                  duration: 0.3,
+                  ease: "power2.out",
+                })
+              }}
+              onMouseLeave={(e) => {
+                const letters = e.currentTarget.querySelectorAll(".cta-letter")
+
+                gsap.to(letters, {
+                  y: 0,
+                  stagger: 0.02,
+                  duration: 0.25,
+                  ease: "power2.out",
+                })
+              }}
+              onClick={() => {
+                const el = document.querySelector<HTMLElement>("#connect")
+
+                if (!el) return
+
+                if (lenis) {
+                  lenis.scrollTo(el, {
+                    duration: 1.2,
+                    easing: (t) => 1 - Math.pow(1 - t, 3),
+                  })
+                } else {
+                  // fallback (VERY IMPORTANT)
+                  el.scrollIntoView({ behavior: "smooth" })
+                }
+              }}
+             className="              
               cta-btn 
               relative 
               inline-flex 
