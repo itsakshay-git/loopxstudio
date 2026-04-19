@@ -263,7 +263,7 @@ useEffect(() => {
             absolute top-[72px] left-0 right-0 bottom-0
             bg-black/30 backdrop-blur-md
             transition-all duration-300 ease-out
-            ${open ? "opacity-100 pointer-events-auto" : "opacity-0"}
+            ${open ? "opacity-40 pointer-events-auto" : "opacity-0"}
           `}
         />
 
